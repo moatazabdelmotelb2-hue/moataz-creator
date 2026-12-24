@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البرنامج الهام — El-Moataz Bellah | Content Creator Portfolio</title>
+  <meta name="description" content="Content Creator, Visual Storyteller & Art Director — 1 Year of Creating, 1M+ Views across YouTube, TikTok & Instagram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Void & Surface System (Dark Cinema Moodboard) */
+      --bg-void: #05070D;
+      --bg-deep: #080C16;
+      --bg-surface: #0D1322;
+      --bg-card: rgba(14, 21, 38, 0.72);
+      --bg-card-hover: rgba(20, 30, 54, 0.88);
+
+      /* Brand Palette Extracted from El-Bernameg El-Ham Logo */
+      --brand-blue: #0047AB;
+      --brand-blue-bright: #1E78FF;
+      --brand-cyan: #38BDF8;
+      --brand-coral: #FF5463;
+      --brand-amber: #FF8A3D;
+      --brand-violet: #8B5CF6;
+
+      /* Text & Borders */
+      --text-main: #F4F7FB;
+      --text-soft: #CBD5E1;
+      --text-muted: #8A99B3;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(255, 255, 255, 0.16);
+
+      /* Fonts */
+      --font-ar-display: 'Alexandria', sans-serif;
+      --font-ar-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-en-display: 'Instrument Serif', Georgia, serif;
+      --font-en-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --max-w: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+    }
+
+    body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ar-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    html[data-lang="en"] body {
+      font-family: var(--font-en-body);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==================== AMBIENT FILM GRAIN & CRT ATMOSPHERE ==================== */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Spectral light beams inspired by Moodboard #3 & #5 */
+    .beam-blue {
+      position: absolute;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1100px;
+      height: 620px;
+      background: radial-gradient(ellipse at center, rgba(0, 71, 171, 0.34) 0%, rgba(30, 120, 255, 0.14) 38%, transparent 72%);
+      filter: blur(45px);
+    }
+
+    .beam-coral {
+      position: absolute;
+      top: 120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(255, 84, 99, 0.16) 0%, rgba(255, 138, 61, 0.06) 45%, transparent 70%);
+      filter: blur(60px);
+    }
+
+    .beam-violet {
+      position: absolute;
+      bottom: 8%;
+      left: -140px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(0, 71, 171, 0.12) 45%, transparent 70%);
+      filter: blur(70px);
+    }
+
+    /* Subtle analog film grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Very faint CRT scanline layer */
+    .crt-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.014) 0px,
+        rgba(255, 255, 255, 0.014) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.45;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== FLOATING PILL NAVBAR (ARTFOLIO STYLE) ==================== */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      padding: 0 20px;
+      margin-bottom: 12px;
+    }
+
+    .navbar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 6px;
+    }
+
+    .nav-logo-box {
+      width: 44px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(0, 71, 171, 0.22);
+      border: 1px solid rgba(30, 120, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      box-shadow: 0 0 18px rgba(30, 120, 255, 0.22);
+    }
+
+    .nav-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .nav-brand-name {
+      font-family: var(--font-ar-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    html[data-lang="en"] .nav-brand-name {
+      font-family: var(--font-en-body);
+      letter-spacing: -0.2px;
+    }
+
+    .nav-brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--brand-coral);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--brand-blue-bright);
+      box-shadow: 0 0 18px rgba(30, 120, 255, 0.32);
+    }
+
+    .lang-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-coral);
+      box-shadow: 0 0 8px var(--brand-coral);
+    }
+
+    .btn-nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-bright) 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 20px rgba(0, 71, 171, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 26px rgba(30, 120, 255, 0.58);
+    }
+
+    /* ==================== HERO SECTION WITH GLOWING ARC (MOODBOARD #4 + #1 + #3) ==================== */
+    .hero {
+      padding: 36px 0 64px;
+      text-align: center;
+      position: relative;
+    }
+
+    .on-air-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(13, 19, 34, 0.85);
+      border: 1px solid rgba(255, 84, 99, 0.34);
+      box-shadow: 0 0 28px rgba(255, 84, 99, 0.16);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-coral);
+      box-shadow: 0 0 12px var(--brand-coral);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    /* Glowing Semicircle Arc inspired by Moodboard #4 ("Glow In The Dark") */
+    .glow-arc-stage {
+      position: relative;
+      max-width: 880px;
+      height: 225px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .arc-halo {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(30, 120, 255, 0.28) 0%, rgba(255, 84, 99, 0.16) 45%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+    }
+
+    .arc-card {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--bg-surface);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .arc-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .arc-card--logo {
+      background: radial-gradient(circle at 50% 45%, #0D2D6E 0%, #050C1F 100%);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arc-card--logo img {
+      object-fit: contain;
+    }
+
+    .arc-card--slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .arc-card--slot .slot-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* 7-card mathematical arc positions (LTR-independent visual fan) */
+    .arc-1 {
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-395px) rotate(-28deg);
+      background: linear-gradient(145deg, #0D214D, #071126);
+      box-shadow: 0 0 34px rgba(30, 120, 255, 0.38);
+    }
+    .arc-2 {
+      left: 50%;
+      bottom: 62px;
+      transform: translateX(-290px) rotate(-18deg);
+      background: linear-gradient(145deg, #2D1024, #0F091A);
+      box-shadow: 0 0 34px rgba(255, 84, 99, 0.36);
+    }
+    .arc-3 {
+      left: 50%;
+      bottom: 102px;
+      transform: translateX(-178px) rotate(-9deg);
+      box-shadow: 0 0 38px rgba(0, 71, 171, 0.55);
+    }
+    .arc-center {
+      left: 50%;
+      bottom: 112px;
+      width: 124px;
+      height: 124px;
+      border-radius: 26px;
+      transform: translateX(-62px) rotate(0deg);
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 48px rgba(30, 120, 255, 0.55), 0 0 28px rgba(255, 84, 99, 0.35);
+      z-index: 4;
+    }
+    .arc-5 {
+      left: 50%;
+      bottom: 102px;
+      transform: translateX(70px) rotate(9deg);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.42);
+    }
+    .arc-6 {
+      left: 50%;
+      bottom: 62px;
+      transform: translateX(182px) rotate(18deg);
+      background: linear-gradient(145deg, #2B160C, #120906);
+      box-shadow: 0 0 34px rgba(255, 138, 61, 0.38);
+    }
+    .arc-7 {
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(287px) rotate(28deg);
+      background: linear-gradient(145deg, #201242, #0C081B);
+      box-shadow: 0 0 34px rgba(139, 92, 246, 0.38);
+    }
+
+    .arc-card:hover {
+      z-index: 8;
+      filter: brightness(1.12);
+    }
+
+    /* Hero Typography */
+    .hero-logo-inline {
+      height: 78px;
+      margin: 4px auto 16px;
+      filter: drop-shadow(0 0 26px rgba(30, 120, 255, 0.5));
+    }
+
+    .hero-title {
+      font-family: var(--font-ar-display);
+      font-size: clamp(34px, 5.2vw, 62px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      color: var(--text-main);
+    }
+
+    html[data-lang="en"] .hero-title {
+      font-family: var(--font-en-body);
+      font-weight: 600;
+      letter-spacing: -1.6px;
+      line-height: 1.06;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, #60A5FA 0%, #FFFFFF 48%, #FF5463 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[data-lang="en"] .hero-title em {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+    }
+
+    .hero-sub {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #05070D;
+      font-weight: 700;
+      font-size: 14.5px;
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 42px rgba(30, 120, 255, 0.48);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(30, 120, 255, 0.14);
+      border-color: var(--brand-blue-bright);
+    }
+
+    /* ==================== SECTION HEADERS ==================== */
+    .section {
+      padding: 76px 0;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 71, 171, 0.16);
+      border: 1px solid rgba(30, 120, 255, 0.34);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #7CC0FF;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-ar-display);
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    html[data-lang="en"] .section-title {
+      font-family: var(--font-en-body);
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--brand-coral);
+    }
+
+    html[data-lang="en"] .section-title em {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== PLATFORM REACH & NUMBERS (ARTFOLIO 3-GLOW CARDS) ==================== */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30, 120, 255, 0.6), transparent);
+    }
+
+    .summary-val {
+      font-family: var(--font-mono);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .summary-val span {
+      color: var(--brand-coral);
+    }
+
+    .summary-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .platform-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .platform-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .platform-card--yt::after {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 84, 99, 0.24) 0%, transparent 65%);
+    }
+    .platform-card--tt::after {
+      background: radial-gradient(circle at 50% 0%, rgba(30, 120, 255, 0.26) 0%, transparent 65%);
+    }
+    .platform-card--ig::after {
+      background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24) 0%, transparent 65%);
+    }
+
+    .platform-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .platform-card:hover::after {
+      opacity: 0.9;
+    }
+
+    .platform-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .platform-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .platform-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+    }
+
+    .platform-card--yt .platform-icon { color: var(--brand-coral); border-color: rgba(255, 84, 99, 0.35); }
+    .platform-card--tt .platform-icon { color: var(--brand-cyan); border-color: rgba(56, 189, 248, 0.35); }
+    .platform-card--ig .platform-icon { color: #C084FC; border-color: rgba(192, 132, 252, 0.35); }
+
+    .platform-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .platform-handle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .platform-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    .platform-note {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .platform-metrics {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .p-stat {
+      background: rgba(5, 7, 13, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .p-stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      direction: ltr;
+      display: block;
+    }
+
+    .p-stat-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .platform-link {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .platform-link:hover {
+      background: rgba(30, 120, 255, 0.2);
+      border-color: var(--brand-blue-bright);
+    }
+
+    /* ==================== RETRO CRT FEATURED EPISODE STAGE (MOODBOARD #1) ==================== */
+    .crt-stage {
+      border-radius: 28px;
+      padding: 26px;
+      background: linear-gradient(180deg, #121826 0%, #090D16 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(0, 71, 171, 0.18);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .crt-monitor {
+      position: relative;
+      border-radius: 20px;
+      padding: 14px;
+      background: #171D2B;
+      border: 2px solid #2A354D;
+      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.8), 0 0 40px rgba(30, 120, 255, 0.22);
+    }
+
+    .crt-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #05070D;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .crt-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .crt-monitor:hover .crt-screen img {
+      transform: scale(1.04);
+    }
+
+    /* CRT phosphor scanlines + glowing spark */
+    .crt-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at center, transparent 52%, rgba(5, 7, 13, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    .crt-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      direction: ltr;
+    }
+
+    .crt-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(5, 7, 13, 0.72);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 84, 99, 0.45);
+    }
+
+    .crt-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(5, 7, 13, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 34px rgba(255, 84, 99, 0.55), 0 0 18px rgba(30, 120, 255, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .crt-monitor:hover .crt-play {
+      transform: translate(-50%, -50%) scale(1.09);
+      background: var(--brand-coral);
+      border-color: var(--brand-coral);
+    }
+
+    .crt-bezel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 6px 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+
+    .crt-leds {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .crt-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2C364D;
+    }
+    .crt-led--on { background: var(--brand-coral); box-shadow: 0 0 8px var(--brand-coral); }
+    .crt-led--blue { background: var(--brand-blue-bright); box-shadow: 0 0 8px var(--brand-blue-bright); }
+
+    .crt-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .crt-info h3 {
+      font-family: var(--font-ar-display);
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    html[data-lang="en"] .crt-info h3 {
+      font-family: var(--font-en-body);
+    }
+
+    .crt-info p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .crt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    /* ==================== THE 1-YEAR STORY & PORTRAIT ==================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .story-lead {
+      font-size: 17px;
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    .story-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 138, 61, 0.1);
+      border: 1px dashed rgba(255, 138, 61, 0.45);
+      color: #FDBA74;
+      font-size: 12px;
+    }
+
+    .timeline-beats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .beat {
+      background: rgba(5, 7, 13, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 14px;
+    }
+
+    .beat-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brand-coral);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .beat h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .beat p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .portrait-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-surface);
+      min-height: 420px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 50px rgba(0, 71, 171, 0.22);
+    }
+
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .portrait-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.05) 45%, rgba(5, 7, 13, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      gap: 10px;
+    }
+
+    .portrait-name {
+      font-family: var(--font-ar-display);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    html[data-lang="en"] .portrait-name {
+      font-family: var(--font-en-display);
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .portrait-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .portrait-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* ==================== EPISODES & THUMBNAILS GALLERY ==================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-bright) 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(30, 120, 255, 0.4);
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .ep-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ep-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(30, 120, 255, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 71, 171, 0.22);
+    }
+
+    .ep-card.hidden {
+      display: none;
+    }
+
+    .ep-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0D1B3E 0%, #070B16 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ep-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .ep-card:hover .ep-thumb img {
+      transform: scale(1.05);
+    }
+
+    .ep-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .ep-placeholder-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(30, 120, 255, 0.16);
+      border: 1px solid rgba(30, 120, 255, 0.35);
+      color: #7CC0FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .ep-pill {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(5, 7, 13, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #FFFFFF;
+    }
+
+    .ep-views {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-end: 10px;
+      background: rgba(255, 84, 99, 0.9);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      direction: ltr;
+    }
+
+    .ep-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .ep-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .ep-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==================== THUMBNAIL MARQUEE WALL (MOODBOARD #2 ARTFOLIO) ==================== */
+    .wall-wrap {
+      margin-top: 44px;
+      position: relative;
+      overflow: hidden;
+      padding: 10px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .wall-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      direction: ltr;
+      animation: marquee 32s linear infinite;
+    }
+
+    .wall-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .wall-tile {
+      width: 240px;
+      height: 135px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(145deg, #0D1730 0%, #090D18 100%);
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wall-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wall-tile--logo img {
+      object-fit: contain;
+      padding: 18px;
+    }
+
+    .wall-tile-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* ==================== CREATOR CAPABILITIES (PRODUCTION STACK) ==================== */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .craft-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .craft-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-blue-bright), var(--brand-coral), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .craft-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .craft-card:hover::before {
+      opacity: 1;
+    }
+
+    .craft-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brand-coral);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .craft-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .craft-card p {
+      font-size: 13.8px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ==================== CLOSING CTA & FOOTER (MOODBOARD #2 + #5 SOUL BEAM) ==================== */
+    .cta-box {
+      position: relative;
+      border-radius: 30px;
+      padding: 64px 36px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(11, 18, 36, 0.9) 0%, rgba(5, 7, 13, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Soul-inspired radiant beam rising from the bottom */
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      bottom: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 280px;
+      background: radial-gradient(ellipse at center, rgba(255, 84, 99, 0.32) 0%, rgba(30, 120, 255, 0.28) 45%, transparent 72%);
+      filter: blur(42px);
+      pointer-events: none;
+    }
+
+    .cta-box > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-family: var(--font-ar-display);
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    html[data-lang="en"] .cta-title {
+      font-family: var(--font-en-body);
+      font-weight: 600;
+      letter-spacing: -1.2px;
+    }
+
+    .cta-title em {
+      font-style: normal;
+      color: var(--brand-coral);
+    }
+
+    html[data-lang="en"] .cta-title em {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+    }
+
+    .cta-sub {
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    .contact-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding: 24px 0 42px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-crosslink {
+      color: #7CC0FF;
+      font-weight: 600;
+    }
+
+    .footer-crosslink:hover {
+      text-decoration: underline;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
+      .platforms-grid,
+      .episodes-grid,
+      .craft-grid { grid-template-columns: 1fr 1fr; }
+      .crt-stage,
+      .story-grid { grid-template-columns: 1fr; }
+      .glow-arc-stage { height: 175px; transform: scale(0.76); margin-bottom: -14px; }
+    }
+
+    @media (max-width: 640px) {
+      .platforms-grid,
+      .episodes-grid,
+      .craft-grid,
+      .timeline-beats { grid-template-columns: 1fr; }
+      .glow-arc-stage { height: 150px; transform: scale(0.55); margin-bottom: -24px; }
+      .btn-nav-cta { display: none; }
+      .crt-stage { padding: 16px; }
+      .story-card { padding: 24px 20px; }
+      .cta-box { padding: 44px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Glows + Analog Texture -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="beam-blue"></div>
+    <div class="beam-coral"></div>
+    <div class="beam-violet"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="crt-lines" aria-hidden="true"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a class="nav-brand" href="#top">
+        <div class="nav-logo-box">
+          <img src="assets/logo-elbernameg.png" alt="البرنامج الهام" />
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name" data-i18n="brandName">معتز بالله</span>
+          <span class="nav-brand-sub" data-i18n="brandTag">CONTENT CREATOR</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#stats" data-i18n="navStats">الأرقام</a>
+        <a href="#featured" data-i18n="navFeatured">الحلقة الأبرز</a>
+        <a href="#story" data-i18n="navStory">رحلتي</a>
+        <a href="#episodes" data-i18n="navEpisodes">الأعمال</a>
+        <a href="#craft" data-i18n="navCraft">القدرات</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch Language">
+          <span class="lang-dot"></span>
+          <span id="langToggleLabel">EN</span>
+        </button>
+        <a class="btn-nav-cta" href="#contact" data-i18n="navCta">تواصل معي</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="on-air-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="heroBadge">ON AIR · سنة كاملة من صناعة المحتوى</span>
+      </div>
+
+      <!-- Glowing Semicircle Arc Showcase -->
+      <div class="glow-arc-stage" aria-label="Visual Creator Highlights">
+        <div class="arc-halo"></div>
+
+        <div class="arc-card arc-1 arc-card--slot">
+          <span class="slot-icon">🎬</span>
+          <span>THUMB 02</span>
+        </div>
+
+        <div class="arc-card arc-2 arc-card--slot">
+          <span class="slot-icon">🎙️</span>
+          <span>STUDIO BTS</span>
+        </div>
+
+        <div class="arc-card arc-3 arc-card--logo">
+          <img src="assets/logo-elbernameg.png" alt="البرنامج الهام" />
+        </div>
+
+        <div class="arc-card arc-center">
+          <img src="assets/moataz-portrait.jpg" alt="El-Moataz Bellah" />
+        </div>
+
+        <div class="arc-card arc-5">
+          <img src="assets/thumb-01.jpg" alt="El-Bernameg El-Ham Thumbnail" />
+        </div>
+
+        <div class="arc-card arc-6 arc-card--slot">
+          <span class="slot-icon">✂️</span>
+          <span>EDITING</span>
+        </div>
+
+        <div class="arc-card arc-7 arc-card--slot">
+          <span class="slot-icon">📱</span>
+          <span>REELS</span>
+        </div>
+      </div>
+
+      <img class="hero-logo-inline" src="assets/logo-elbernameg.png" alt="البرنامج الهام Logo" />
+
+      <h1 class="hero-title" data-i18n-html="heroTitle">
+        صناعة محتوى <em>بروح سينمائية</em><br />وعين مخرج فني.
+      </h1>
+
+      <p class="hero-sub" data-i18n="heroSub">
+        أنا معتز بالله — صانع محتوى، مقدم ومؤسس «البرنامج الهام»، وبخبرة +10 سنين كـ Art Director. خلال سنة واحدة بس بنيت مجتمع وتجربة محتوى متكاملة من أول الفكرة والسكريبت لحد التصوير، المونتاج، والثامبنيل.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#episodes">
+          <span data-i18n="heroCta1">شاهد أبرز الحلقات والأعمال</span>
+          <span>↗</span>
+        </a>
+        <a class="btn-ghost" href="#story">
+          <span data-i18n="heroCta2">اقرأ رحلتي في أول سنة</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PLATFORM NUMBERS & REACH ==================== -->
+    <section class="section" id="stats">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="statsKicker">NUMBERS &amp; REACH · الأرقام والوصول</div>
+          <h2 class="section-title" data-i18n-html="statsTitle">أرقام حقيقية في <em>أول سنة</em> على المنصات</h2>
+          <p class="section-desc" data-i18n="statsDesc">
+            نمو عضوي 100% عبر يوتيوب، تيكتوك، وإنستجرام — مبني على السرد القصصي، الإيقاع السريع، والهوك البصري.
+          </p>
+        </div>
+
+        <div class="summary-strip">
+          <div class="summary-tile">
+            <div class="summary-val" id="statTotalViews">1M<span>+</span></div>
+            <div class="summary-lbl" data-i18n="sumViews">إجمالي المشاهدات العضوية</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-val" id="statTotalFollowers">00K<span>+</span></div>
+            <div class="summary-lbl" data-i18n="sumFollowers">إجمالي المتابعين (جاهز للتحديث)</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-val">1 <span>YR</span></div>
+            <div class="summary-lbl" data-i18n="sumYear">رحلة صناعة محتوى مستمرة</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-val">100<span>%</span></div>
+            <div class="summary-lbl" data-i18n="sumInHouse">سكريبت · تصوير · مونتاج · ثامبنيل</div>
+          </div>
+        </div>
+
+        <div class="platforms-grid">
+          <!-- YouTube Card -->
+          <article class="platform-card platform-card--yt">
+            <div>
+              <div class="platform-top">
+                <div class="platform-id">
+                  <div class="platform-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                  </div>
+                  <div>
+                    <div class="platform-name">YouTube</div>
+                    <span class="platform-handle">@elbernameg_elham</span>
+                  </div>
+                </div>
+                <span class="platform-badge" data-i18n="ytBadge">حلقات طويلة</span>
+              </div>
+              <p class="platform-note" style="margin-top:14px;" data-i18n="ytDesc">
+                الحلقات الرئيسية للبرنامج الهام — حكايات سينمائية، موسيقية، وثقافية بسرد عميق وهوية بصرية وثامبنيلز عالية الجذب.
+              </p>
+            </div>
+
+            <div>
+              <div class="platform-metrics">
+                <div class="p-stat">
+                  <span class="p-stat-val" id="ytSubs">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblSubs">المشتركين</span>
+                </div>
+                <div class="p-stat">
+                  <span class="p-stat-val" id="ytViews">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblViews">المشاهدات</span>
+                </div>
+              </div>
+              <a class="platform-link" style="margin-top:12px;" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+                <span data-i18n="visitYt">زيارة قناة اليوتيوب</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- TikTok Card -->
+          <article class="platform-card platform-card--tt">
+            <div>
+              <div class="platform-top">
+                <div class="platform-id">
+                  <div class="platform-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.7h-3.4v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.4 6.4 0 1 0 5.4 6.3V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></svg>
+                  </div>
+                  <div>
+                    <div class="platform-name">TikTok</div>
+                    <span class="platform-handle" id="ttHandle">@elbernameg_elham</span>
+                  </div>
+                </div>
+                <span class="platform-badge" data-i18n="ttBadge">محتوى قصير</span>
+              </div>
+              <p class="platform-note" style="margin-top:14px;" data-i18n="ttDesc">
+                مقاطع قصيرة بإيقاع سريع وهوك قوي في أول 3 ثواني — مصممة للانتشار السريع والاحتفاظ بالمشاهد (High Retention).
+              </p>
+            </div>
+
+            <div>
+              <div class="platform-metrics">
+                <div class="p-stat">
+                  <span class="p-stat-val" id="ttFollowers">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblFollowers">المتابعين</span>
+                </div>
+                <div class="p-stat">
+                  <span class="p-stat-val" id="ttViews">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblViewsLikes">المشاهدات / اللايكات</span>
+                </div>
+              </div>
+              <a class="platform-link" id="ttLink" style="margin-top:12px;" href="#contact">
+                <span data-i18n="visitTt">زيارة حساب تيكتوك</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Instagram Card -->
+          <article class="platform-card platform-card--ig">
+            <div>
+              <div class="platform-top">
+                <div class="platform-id">
+                  <div class="platform-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </div>
+                  <div>
+                    <div class="platform-name">Instagram</div>
+                    <span class="platform-handle" id="igHandle">@elbernameg_elham</span>
+                  </div>
+                </div>
+                <span class="platform-badge" data-i18n="igBadge">ريلز ومجتمع</span>
+              </div>
+              <p class="platform-note" style="margin-top:14px;" data-i18n="igDesc">
+                ريلز بصرية وتفاعل مباشر مع الجمهور — ربط الهوية البصرية بالمحتوى القصير وبناء علاقة حقيقية مع المتابعين.
+              </p>
+            </div>
+
+            <div>
+              <div class="platform-metrics">
+                <div class="p-stat">
+                  <span class="p-stat-val" id="igFollowers">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblFollowers">المتابعين</span>
+                </div>
+                <div class="p-stat">
+                  <span class="p-stat-val" id="igViews">--K</span>
+                  <span class="p-stat-lbl" data-i18n="lblReach">المشاهدات / الريتش</span>
+                </div>
+              </div>
+              <a class="platform-link" id="igLink" style="margin-top:12px;" href="#contact">
+                <span data-i18n="visitIg">زيارة حساب إنستجرام</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED CRT BROADCAST STAGE ==================== -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="crt-stage">
+          <a class="crt-monitor" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+            <div class="crt-screen">
+              <div class="crt-hud-top">
+                <span class="crt-rec"><span class="pulse-dot" style="width:6px;height:6px;"></span> REC · CH-01</span>
+              </div>
+              <img src="assets/thumb-01.jpg" alt="Flagship Episode Thumbnail" />
+              <div class="crt-play" aria-label="Play Episode">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6,4 20,12 6,20"/></svg>
+              </div>
+            </div>
+            <div class="crt-bezel-foot">
+              <span>EL-BERNAMEG EL-HAM // MONITOR-01 · 16:9 HD</span>
+              <div class="crt-leds">
+                <span class="crt-led crt-led--blue"></span>
+                <span class="crt-led crt-led--on"></span>
+              </div>
+            </div>
+          </a>
+
+          <div class="crt-info">
+            <div class="section-kicker" style="align-self:flex-start; margin-bottom:0;" data-i18n="crtKicker">FLAGSHIP EPISODE · الحلقة الأبرز</div>
+            <h3 data-i18n="crtTitle">البرنامج الهام — حكايات الثقافة، السينما والموسيقى بزاوية مختلفة</h3>
+            <p data-i18n="crtDesc">
+              هنا هنحط أقوى حلقة أو فيديو جابلك أعلى مشاهدات وتفاعل، مع قصته وإزاي اشتغلت على الفكرة والهوك والمونتاج بتاعه عشان اللي بيقيّمك يشوف أقوى مثال لشغلك في ثانية واحدة.
+            </p>
+            <div class="crt-tags">
+              <span class="mini-tag" data-i18n="tagScript">Script &amp; Research</span>
+              <span class="mini-tag" data-i18n="tagHost">On-Camera Hosting</span>
+              <span class="mini-tag" data-i18n="tagEdit">Editing &amp; Sound</span>
+              <span class="mini-tag" data-i18n="tagThumb">High-CTR Thumbnail</span>
+            </div>
+            <div>
+              <a class="btn-primary" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+                <span data-i18n="crtBtn">شاهد على يوتيوب</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY 1-YEAR CREATOR JOURNEY ==================== -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="storyKicker">THE JOURNEY · القصة وراء الكاميرا</div>
+          <h2 class="section-title" data-i18n-html="storyTitle">سنة واحدة.. <em>ورحلة غيرت كل حاجة</em></h2>
+          <p class="section-desc" data-i18n="storySubtitle">
+            إزاي انتقلت من خلف الشاشة كـ Art Director لوقوفي قدام الكاميرا وبناء محتوى بيتشاف بملايين المشاهدات.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-card">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="draft-pill" data-i18n="storyDraftBadge">
+                ✦ مساحة مخصصة لقصتك الحقيقية — ابعتلي حكاية السنة دي وهنزلها هنا بأسلوبك بالظبط
+              </div>
+              <p class="story-lead" data-i18n="storyLead">
+                بدأت صناعة المحتوى من سنة واحدة بس بدافع بسيط: عندي شغف حقيقي بالسينما والموسيقى والقصص اللي تستاهل تتحكي بشكل بصري مختلف وممتع.
+              </p>
+              <p class="story-body" data-i18n="storyBody">
+                خلال السنة دي ماكنتش بس بكتب وأقدم؛ اتعلمت بالتجربة العملية إزاي أصوّر بإضاءة وكادر مظبوط، وإزاي أعمل مونتاج يحافظ على انتباه المشاهد لآخر ثانية، وإزاي أستغل خبرتي الـ 10 سنين كـ Art Director في إني أطلع ثامبنيل وهوية بصرية تخلي الفيديو يشد العين وسط الزحمة.
+              </p>
+            </div>
+
+            <div class="timeline-beats">
+              <div class="beat">
+                <span class="beat-num">01 · START</span>
+                <h4 data-i18n="beat1Title">البداية والتجربة</h4>
+                <p data-i18n="beat1Desc">إطلاق «البرنامج الهام» وبناء أولى الحلقات والهوية البصرية من الصفر.</p>
+              </div>
+              <div class="beat">
+                <span class="beat-num">02 · BREAKTHROUGH</span>
+                <h4 data-i18n="beat2Title">نقطة التحول والانتشار</h4>
+                <p data-i18n="beat2Desc">تطوير الإيقاع والمونتاج والوصول لـ +1M مشاهدة وتفاعل حقيقي عبر 3 منصات.</p>
+              </div>
+              <div class="beat">
+                <span class="beat-num">03 · NEXT CHAPTER</span>
+                <h4 data-i18n="beat3Title">الخطوة الجاية</h4>
+                <p data-i18n="beat3Desc">الانضمام لمنصة صناعة محتوى محترفة وتقديم محتوى على نطاق وإنتاج أكبر.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="portrait-card">
+            <img src="assets/moataz-portrait.jpg" alt="El-Moataz Bellah — Content Creator" />
+            <div class="portrait-overlay">
+              <div class="portrait-name" data-i18n="portraitName">معتز بالله (El-Moataz)</div>
+              <div class="portrait-chips">
+                <span class="portrait-chip" data-i18n="chip1">صانع محتوى · سنة خبرة</span>
+                <span class="portrait-chip" data-i18n="chip2">Art Director · +10 سنين</span>
+                <span class="portrait-chip" data-i18n="chip3">تصوير ومونتاج</span>
+                <span class="portrait-chip" data-i18n="chip4">الإسكندرية، مصر</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EPISODES & THUMBNAILS GALLERY ==================== -->
+    <section class="section" id="episodes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="epKicker">SELECTED WORK · الحلقات والثامبنيلز</div>
+          <h2 class="section-title" data-i18n-html="epTitle">أبرز <em>الحلقات</em> والـ Reels والثامبنيلز</h2>
+          <p class="section-desc" data-i18n="epDesc">
+            جاليري متقسمة بفلتر حسب نوع المحتوى — جاهزة نضيف فيها كل الثامبنيلز واللينكات والأرقام الفعلية بتاعتك.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-filter="all" data-i18n="fltAll">الكل</button>
+          <button class="filter-btn" data-filter="youtube" data-i18n="fltYt">حلقات يوتيوب</button>
+          <button class="filter-btn" data-filter="reels" data-i18n="fltReels">تيكتوك وريلز</button>
+          <button class="filter-btn" data-filter="thumbs" data-i18n="fltThumbs">تصميم الثامبنيلز</button>
+        </div>
+
+        <div class="episodes-grid">
+          <!-- Episode 1 (Real Thumbnail) -->
+          <a class="ep-card" data-cat="youtube thumbs" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+            <div class="ep-thumb">
+              <img src="assets/thumb-01.jpg" alt="Episode 01" />
+              <span class="ep-pill">YouTube</span>
+              <span class="ep-views">TOP EPISODE</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep1Title">الحلقة الرئيسية — البرنامج الهام</h3>
+              <p class="ep-meta" data-i18n="ep1Meta">سكريبت، تقديم، تصوير، مونتاج وتصميم الثامبنيل بالكامل.</p>
+            </div>
+          </a>
+
+          <!-- Episode 2 Slot -->
+          <a class="ep-card" data-cat="youtube" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+            <div class="ep-thumb">
+              <div class="ep-placeholder">
+                <div class="ep-placeholder-badge">▶</div>
+                <span>YOUTUBE EPISODE 02 · READY FOR THUMBNAIL</span>
+              </div>
+              <span class="ep-pill">YouTube</span>
+              <span class="ep-views">--K VIEWS</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep2Title">حلقة يوتيوب مميزة #02</h3>
+              <p class="ep-meta" data-i18n="ep2Meta">جاهزة لإضافة صورة الثامبنيل، عنوان الحلقة، وعدد المشاهدات الحقيقي.</p>
+            </div>
+          </a>
+
+          <!-- Episode 3 Slot -->
+          <a class="ep-card" data-cat="youtube thumbs" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+            <div class="ep-thumb">
+              <div class="ep-placeholder">
+                <div class="ep-placeholder-badge">▶</div>
+                <span>YOUTUBE EPISODE 03 · READY FOR THUMBNAIL</span>
+              </div>
+              <span class="ep-pill">YouTube</span>
+              <span class="ep-views">--K VIEWS</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep3Title">حلقة يوتيوب مميزة #03</h3>
+              <p class="ep-meta" data-i18n="ep3Meta">جاهزة لإضافة صورة الثامبنيل، عنوان الحلقة، ولينك المشاهدة المباشر.</p>
+            </div>
+          </a>
+
+          <!-- Reel 1 Slot -->
+          <a class="ep-card" data-cat="reels" href="#contact">
+            <div class="ep-thumb">
+              <div class="ep-placeholder">
+                <div class="ep-placeholder-badge">⚡</div>
+                <span>VIRAL TIKTOK / REEL #01</span>
+              </div>
+              <span class="ep-pill">TikTok · Reels</span>
+              <span class="ep-views">--K VIEWS</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep4Title">فيديو قصير (Viral Reel #01)</h3>
+              <p class="ep-meta" data-i18n="ep4Meta">أقوى فيديو قصير على تيكتوك أو إنستجرام — هوك سريع ومونتاج مكثّف.</p>
+            </div>
+          </a>
+
+          <!-- Reel 2 Slot -->
+          <a class="ep-card" data-cat="reels" href="#contact">
+            <div class="ep-thumb">
+              <div class="ep-placeholder">
+                <div class="ep-placeholder-badge">⚡</div>
+                <span>VIRAL TIKTOK / REEL #02</span>
+              </div>
+              <span class="ep-pill">TikTok · Reels</span>
+              <span class="ep-views">--K VIEWS</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep5Title">فيديو قصير (Viral Reel #02)</h3>
+              <p class="ep-meta" data-i18n="ep5Meta">مثال على تحويل فكرة ثقافية أو فنية لمحتوى قصير يجذب تفاعل عالي.</p>
+            </div>
+          </a>
+
+          <!-- Thumbnails / Show Branding Slot -->
+          <a class="ep-card" data-cat="thumbs" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+            <div class="ep-thumb" style="background: radial-gradient(circle at center, #0C2A6A 0%, #050914 100%);">
+              <img src="assets/logo-elbernameg.png" alt="Show Packaging" style="object-fit:contain; padding:26px;" />
+              <span class="ep-pill">Show Identity</span>
+              <span class="ep-views">HIGH CTR</span>
+            </div>
+            <div class="ep-body">
+              <h3 class="ep-title" data-i18n="ep6Title">هوية البرنامج الهام ونظام الثامبنيلز</h3>
+              <p class="ep-meta" data-i18n="ep6Meta">نظام بصري متكامل للقناة يجمع بين الجرأة والوضوح لرفع نسبة النقر (CTR).</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Auto-Scrolling Thumbnail & BTS Wall (Moodboard #2 Artfolio Strip) -->
+        <div class="wall-wrap" aria-label="Thumbnail & Behind the Scenes Strip">
+          <div class="wall-track">
+            <div class="wall-tile"><img src="assets/thumb-01.jpg" alt="Thumbnail 1" /></div>
+            <div class="wall-tile wall-tile--logo"><img src="assets/logo-elbernameg.png" alt="Logo" /></div>
+            <div class="wall-tile"><img src="assets/moataz-portrait.jpg" alt="Portrait" /></div>
+            <div class="wall-tile"><div class="wall-tile-label">THUMBNAIL SLOT 04<br />16:9</div></div>
+            <div class="wall-tile"><div class="wall-tile-label">BEHIND THE SCENES<br />SHOOTING</div></div>
+            <div class="wall-tile"><div class="wall-tile-label">THUMBNAIL SLOT 06<br />16:9</div></div>
+            <!-- Duplicate set for seamless loop -->
+            <div class="wall-tile"><img src="assets/thumb-01.jpg" alt="Thumbnail 1" /></div>
+            <div class="wall-tile wall-tile--logo"><img src="assets/logo-elbernameg.png" alt="Logo" /></div>
+            <div class="wall-tile"><img src="assets/moataz-portrait.jpg" alt="Portrait" /></div>
+            <div class="wall-tile"><div class="wall-tile-label">THUMBNAIL SLOT 04<br />16:9</div></div>
+            <div class="wall-tile"><div class="wall-tile-label">BEHIND THE SCENES<br />SHOOTING</div></div>
+            <div class="wall-tile"><div class="wall-tile-label">THUMBNAIL SLOT 06<br />16:9</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FULL-STACK CREATOR CRAFT ==================== -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="craftKicker">CREATOR STACK · ليه أنا إضافة قوية لأي منصة؟</div>
+          <h2 class="section-title" data-i18n-html="craftTitle">من أول الفكرة.. <em>لحد آخر كادر</em></h2>
+          <p class="section-desc" data-i18n="craftDesc">
+            ميزة نادرة: صانع محتوى بيفهم القصة قدام الكاميرا، وعنده عقلية إنتاج وتصوير ومونتاج + خبرة +10 سنين كـ Art Director.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <span class="craft-num">01 // STORY</span>
+            <h3 data-i18n="c1Title">البحث وكتابة السكريبت</h3>
+            <p data-i18n="c1Desc">صياغة زوايا غير تقليدية للسينما والموسيقى والثقافة، وبناء Hook قوي وإيقاع سردي يحافظ على المشاهد.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-num">02 // CAMERA</span>
+            <h3 data-i18n="c2Title">الحضور والتقديم أمام الكاميرا</h3>
+            <p data-i18n="c2Desc">أداء طبيعي، صادق، وخفيف الدم يقرّب المعلومة والحدوتة من الجمهور بدون تصنّع أو ملل.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-num">03 // PRODUCTION</span>
+            <h3 data-i18n="c3Title">التصوير والإضاءة</h3>
+            <p data-i18n="c3Desc">خبرة عملية في تظبيط الكادر، الإضاءة السينمائية البسيطة، الصوت، وتجهيز ستوديو تصوير منزلي واحترافي.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-num">04 // POST</span>
+            <h3 data-i18n="c4Title">المونتاج والإيقاع البصري</h3>
+            <p data-i18n="c4Desc">إجادة Premiere Pro و After Effects في القطع الإيقاعي، الـ B-Roll، والمؤثرات البصرية والصوتية.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-num">05 // PACKAGING</span>
+            <h3 data-i18n="c5Title">الثامبنيلز والتوجيه البصري</h3>
+            <p data-i18n="c5Desc">خبرة +10 سنين كـ Art Director تضمن ثامبنيلز احترافية، Storyboards، وهوية بصرية ترفع الـ CTR فوراً.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-num">06 // GROWTH</span>
+            <h3 data-i18n="c6Title">تطويع المحتوى لكل منصة</h3>
+            <p data-i18n="c6Desc">تحويل الفكرة الواحدة لحلقة يوتيوب طويلة + مقاطع قصيرة مخصصة لخوارزمية تيكتوك وإنستجرام ريلز.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING CTA & CONTACT ==================== -->
+    <section class="section" id="contact" style="padding-bottom: 36px;">
+      <div class="container">
+        <div class="cta-box">
+          <div class="on-air-pill" style="margin-bottom: 18px;">
+            <span class="pulse-dot"></span>
+            <span data-i18n="ctaBadge">OPEN FOR CONTENT CREATOR ROLES &amp; COLLABS</span>
+          </div>
+
+          <h2 class="cta-title" data-i18n-html="ctaTitle">خلينا نعمل محتوى <em>يتشاف ويتحكي عنه</em>.</h2>
+          <p class="cta-sub" data-i18n="ctaSub">
+            جاهز أنضم لفريق صناعة محتوى طموح وأشارك بأفكاري، حضوري قدام الكاميرا، وخبرتي البصرية والإنتاجية. تواصل معايا مباشرة في أي وقت.
+          </p>
+
+          <div class="contact-pills">
+            <a class="btn-primary" href="https://wa.me/201554208044" target="_blank" rel="noopener">
+              <span data-i18n="ctaWa">واتساب مباشر</span>
+              <span style="direction:ltr;">+20 155 420 8044</span>
+            </a>
+            <a class="btn-ghost" href="mailto:moatazabdelmotelb2@gmail.com">
+              <span>moatazabdelmotelb2@gmail.com</span>
+              <span>↗</span>
+            </a>
+            <a class="btn-ghost" href="https://www.youtube.com/@elbernameg_elham" target="_blank" rel="noopener">
+              <span>YouTube</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="footer-bottom">
+          <div data-i18n="footerCopy">© 2026 معتز بالله — البرنامج الهام · بورتفوليو صناعة المحتوى</div>
+          <div>
+            <span data-i18n="footerAltLabel">شوف كمان بورتفوليو الـ Art Direction: </span>
+            <a class="footer-crosslink" href="https://moatazabdelmotelb2-hue.github.io/moataz-portfolio/" target="_blank" rel="noopener">moataz-portfolio ↗</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const I18N = {
+      ar: {
+        brandName: "معتز بالله",
+        brandTag: "CONTENT CREATOR",
+        navStats: "الأرقام",
+        navFeatured: "الحلقة الأبرز",
+        navStory: "رحلتي",
+        navEpisodes: "الأعمال",
+        navCraft: "القدرات",
+        navCta: "تواصل معي",
+        heroBadge: "ON AIR · سنة كاملة من صناعة المحتوى",
+        heroTitle: "صناعة محتوى <em>بروح سينمائية</em><br />وعين مخرج فني.",
+        heroSub: "أنا معتز بالله — صانع محتوى، مقدم ومؤسس «البرنامج الهام»، وبخبرة +10 سنين كـ Art Director. خلال سنة واحدة بس بنيت تجربة محتوى متكاملة من أول الفكرة والسكريبت لحد التصوير، المونتاج، والثامبنيل.",
+        heroCta1: "شاهد أبرز الحلقات والأعمال",
+        heroCta2: "اقرأ رحلتي في أول سنة",
+        statsKicker: "NUMBERS & REACH · الأرقام والوصول",
+        statsTitle: "أرقام حقيقية في <em>أول سنة</em> على المنصات",
+        statsDesc: "نمو عضوي 100% عبر يوتيوب، تيكتوك، وإنستجرام — مبني على السرد القصصي، الإيقاع السريع، والهوك البصري.",
+        sumViews: "إجمالي المشاهدات العضوية",
+        sumFollowers: "إجمالي المتابعين (جاهز للتحديث)",
+        sumYear: "رحلة صناعة محتوى مستمرة",
+        sumInHouse: "سكريبت · تصوير · مونتاج · ثامبنيل",
+        ytBadge: "حلقات طويلة",
+        ytDesc: "الحلقات الرئيسية للبرنامج الهام — حكايات سينمائية، موسيقية، وثقافية بسرد عميق وهوية بصرية وثامبنيلز عالية الجذب.",
+        ttBadge: "محتوى قصير",
+        ttDesc: "مقاطع قصيرة بإيقاع سريع وهوك قوي في أول 3 ثواني — مصممة للانتشار السريع والاحتفاظ بالمشاهد.",
+        igBadge: "ريلز ومجتمع",
+        igDesc: "ريلز بصرية وتفاعل مباشر مع الجمهور — ربط الهوية البصرية بالمحتوى القصير وبناء علاقة حقيقية مع المتابعين.",
+        lblSubs: "المشتركين",
+        lblViews: "المشاهدات",
+        lblFollowers: "المتابعين",
+        lblViewsLikes: "المشاهدات / اللايكات",
+        lblReach: "المشاهدات / الريتش",
+        visitYt: "زيارة قناة اليوتيوب",
+        visitTt: "زيارة حساب تيكتوك",
+        visitIg: "زيارة حساب إنستجرام",
+        crtKicker: "FLAGSHIP EPISODE · الحلقة الأبرز",
+        crtTitle: "البرنامج الهام — حكايات الثقافة، السينما والموسيقى بزاوية مختلفة",
+        crtDesc: "هنا هنحط أقوى حلقة أو فيديو جابلك أعلى مشاهدات وتفاعل، مع قصته وإزاي اشتغلت على الفكرة والهوك والمونتاج بتاعه عشان اللي بيقيّمك يشوف أقوى مثال لشغلك في ثانية واحدة.",
+        tagScript: "سكريبت وبحث",
+        tagHost: "تقديم أمام الكاميرا",
+        tagEdit: "مونتاج وصوت",
+        tagThumb: "ثامبنيل عالي الجذب",
+        crtBtn: "شاهد على يوتيوب",
+        storyKicker: "THE JOURNEY · القصة وراء الكاميرا",
+        storyTitle: "سنة واحدة.. <em>ورحلة غيرت كل حاجة</em>",
+        storySubtitle: "إزاي انتقلت من خلف الشاشة كـ Art Director لوقوفي قدام الكاميرا وبناء محتوى بيتشاف عبر 3 منصات.",
+        storyDraftBadge: "✦ مساحة مخصصة لقصتك الحقيقية — ابعتلي حكاية السنة دي وهنزلها هنا بأسلوبك بالظبط",
+        storyLead: "بدأت صناعة المحتوى من سنة واحدة بس بدافع بسيط: عندي شغف حقيقي بالسينما والموسيقى والقصص اللي تستاهل تتحكي بشكل بصري مختلف وممتع.",
+        storyBody: "خلال السنة دي ماكنتش بس بكتب وأقدم؛ اتعلمت بالتجربة العملية إزاي أصوّر بإضاءة وكادر مظبوط، وإزاي أعمل مونتاج يحافظ على انتباه المشاهد لآخر ثانية، وإزاي أستغل خبرتي الـ 10 سنين كـ Art Director في إني أطلع ثامبنيل وهوية بصرية تخلي الفيديو يشد العين وسط الزحمة.",
+        beat1Title: "البداية والتجربة",
+        beat1Desc: "إطلاق «البرنامج الهام» وبناء أولى الحلقات والهوية البصرية من الصفر.",
+        beat2Title: "نقطة التحول والانتشار",
+        beat2Desc: "تطوير الإيقاع والمونتاج والوصول لمشاهدات وتفاعل حقيقي عبر 3 منصات.",
+        beat3Title: "الخطوة الجاية",
+        beat3Desc: "الانضمام لمنصة صناعة محتوى محترفة وتقديم محتوى على نطاق وإنتاج أكبر.",
+        portraitName: "معتز بالله (El-Moataz)",
+        chip1: "صانع محتوى · سنة خبرة",
+        chip2: "Art Director · +10 سنين",
+        chip3: "تصوير ومونتاج",
+        chip4: "الإسكندرية، مصر",
+        epKicker: "SELECTED WORK · الحلقات والثامبنيلز",
+        epTitle: "أبرز <em>الحلقات</em> والـ Reels والثامبنيلز",
+        epDesc: "جاليري متقسمة بفلتر حسب نوع المحتوى — جاهزة نضيف فيها كل الثامبنيلز واللينكات والأرقام الفعلية بتاعتك.",
+        fltAll: "الكل",
+        fltYt: "حلقات يوتيوب",
+        fltReels: "تيكتوك وريلز",
+        fltThumbs: "تصميم الثامبنيلز",
+        ep1Title: "الحلقة الرئيسية — البرنامج الهام",
+        ep1Meta: "سكريبت، تقديم، تصوير، مونتاج وتصميم الثامبنيل بالكامل.",
+        ep2Title: "حلقة يوتيوب مميزة #02",
+        ep2Meta: "جاهزة لإضافة صورة الثامبنيل، عنوان الحلقة، وعدد المشاهدات الحقيقي.",
+        ep3Title: "حلقة يوتيوب مميزة #03",
+        ep3Meta: "جاهزة لإضافة صورة الثامبنيل، عنوان الحلقة، ولينك المشاهدة المباشر.",
+        ep4Title: "فيديو قصير (Viral Reel #01)",
+        ep4Meta: "أقوى فيديو قصير على تيكتوك أو إنستجرام — هوك سريع ومونتاج مكثّف.",
+        ep5Title: "فيديو قصير (Viral Reel #02)",
+        ep5Meta: "مثال على تحويل فكرة ثقافية أو فنية لمحتوى قصير يجذب تفاعل عالي.",
+        ep6Title: "هوية البرنامج الهام ونظام الثامبنيلز",
+        ep6Meta: "نظام بصري متكامل للقناة يجمع بين الجرأة والوضوح لرفع نسبة النقر (CTR).",
+        craftKicker: "CREATOR STACK · ليه أنا إضافة قوية لأي منصة؟",
+        craftTitle: "من أول الفكرة.. <em>لحد آخر كادر</em>",
+        craftDesc: "ميزة نادرة: صانع محتوى بيفهم القصة قدام الكاميرا، وعنده عقلية إنتاج وتصوير ومونتاج + خبرة +10 سنين كـ Art Director.",
+        c1Title: "البحث وكتابة السكريبت",
+        c1Desc: "صياغة زوايا غير تقليدية للسينما والموسيقى والثقافة، وبناء Hook قوي وإيقاع سردي يحافظ على المشاهد.",
+        c2Title: "الحضور والتقديم أمام الكاميرا",
+        c2Desc: "أداء طبيعي، صادق، وخفيف الدم يقرّب المعلومة والحدوتة من الجمهور بدون تصنّع أو ملل.",
+        c3Title: "التصوير والإضاءة",
+        c3Desc: "خبرة عملية في تظبيط الكادر، الإضاءة السينمائية، الصوت، وتجهيز ستوديو تصوير منزلي واحترافي.",
+        c4Title: "المونتاج والإيقاع البصري",
+        c4Desc: "إجادة Premiere Pro و After Effects في القطع الإيقاعي، الـ B-Roll، والمؤثرات البصرية والصوتية.",
+        c5Title: "الثامبنيلز والتوجيه البصري",
+        c5Desc: "خبرة +10 سنين كـ Art Director تضمن ثامبنيلز احترافية، Storyboards، وهوية بصرية ترفع الـ CTR فوراً.",
+        c6Title: "تطويع المحتوى لكل منصة",
+        c6Desc: "تحويل الفكرة الواحدة لحلقة يوتيوب طويلة + مقاطع قصيرة مخصصة لخوارزمية تيكتوك وإنستجرام ريلز.",
+        ctaBadge: "متاح لفرص صناعة المحتوى والتعاون الإبداعي",
+        ctaTitle: "خلينا نعمل محتوى <em>يتشاف ويتحكي عنه</em>.",
+        ctaSub: "جاهز أنضم لفريق صناعة محتوى طموح وأشارك بأفكاري، حضوري قدام الكاميرا، وخبرتي البصرية والإنتاجية. تواصل معايا مباشرة في أي وقت.",
+        ctaWa: "واتساب مباشر",
+        footerCopy: "© 2026 معتز بالله — البرنامج الهام · بورتفوليو صناعة المحتوى",
+        footerAltLabel: "شوف كمان بورتفوليو الـ Art Direction: "
+      },
+      en: {
+        brandName: "El-Moataz Bellah",
+        brandTag: "CONTENT CREATOR",
+        navStats: "Stats",
+        navFeatured: "Featured",
+        navStory: "Story",
+        navEpisodes: "Episodes",
+        navCraft: "Craft",
+        navCta: "Let's Talk",
+        heroBadge: "ON AIR · 1 YEAR OF VISUAL STORYTELLING",
+        heroTitle: "Crafting stories that <em>hook</em> from frame one.",
+        heroSub: "I'm El-Moataz Bellah—Content Creator, host of Al-Bernameg Al-Ham, and a 10+ year Art Director. Over the past year, I've built an end-to-end creator workflow spanning research, scripting, shooting, editing, and high-CTR packaging.",
+        heroCta1: "Watch Selected Episodes",
+        heroCta2: "Read My 1-Year Journey",
+        statsKicker: "NUMBERS & REACH",
+        statsTitle: "Real organic growth in <em>Year One</em>",
+        statsDesc: "100% organic traction across YouTube, TikTok, and Instagram—driven by narrative hooks, tight pacing, and strong visual packaging.",
+        sumViews: "Total Organic Views",
+        sumFollowers: "Total Followers (Ready to Update)",
+        sumYear: "Active Creator Journey",
+        sumInHouse: "Script · Shoot · Edit · Packaging",
+        ytBadge: "Long-Form",
+        ytDesc: "Flagship episodes of Al-Bernameg Al-Ham—cultural, cinema, and music essays crafted with strong visual identity and high-CTR thumbnails.",
+        ttBadge: "Short-Form",
+        ttDesc: "Fast-paced vertical stories engineered with 3-second visual hooks and retention-first editing for rapid discovery.",
+        igBadge: "Reels & Community",
+        igDesc: "Visual reels and direct community engagement—bridging bold art direction with approachable on-camera storytelling.",
+        lblSubs: "Subscribers",
+        lblViews: "Total Views",
+        lblFollowers: "Followers",
+        lblViewsLikes: "Views / Likes",
+        lblReach: "Views / Reach",
+        visitYt: "Visit YouTube Channel",
+        visitTt: "Visit TikTok Profile",
+        visitIg: "Visit Instagram Profile",
+        crtKicker: "FLAGSHIP EPISODE",
+        crtTitle: "Al-Bernameg Al-Ham — Culture, Cinema & Music Through a Sharper Lens",
+        crtDesc: "This spotlight monitor is ready for your top-performing episode—paired with its story, hook breakdown, and real numbers so creative leads immediately see your strongest work.",
+        tagScript: "Script & Research",
+        tagHost: "On-Camera Hosting",
+        tagEdit: "Editing & Sound",
+        tagThumb: "High-CTR Thumbnail",
+        crtBtn: "Watch on YouTube",
+        storyKicker: "THE JOURNEY",
+        storyTitle: "One year behind & in front of <em>the lens</em>",
+        storySubtitle: "How stepping in front of the camera transformed a decade of art direction into living, breathing video stories.",
+        storyDraftBadge: "✦ Placeholder slot ready for your real 1-year story—send it over and we'll drop it in verbatim",
+        storyLead: "I started creating content one year ago with a simple drive: I love cinema, music, and cultural stories that deserve to be told visually—not just talked about.",
+        storyBody: "Over this first year, I didn't just script and host. I learned hands-on how to light and frame a shot, pace an edit to keep viewers watching to the end, and apply my 10 years as an Art Director to design show branding and thumbnails that actually earn the click.",
+        beat1Title: "The Launch",
+        beat1Desc: "Built Al-Bernameg Al-Ham from scratch—concept, show logo, first scripts, and solo filming.",
+        beat2Title: "Finding the Rhythm",
+        beat2Desc: "Sharpened hooks, editing pace, and cross-platform storytelling across YouTube, TikTok, and IG.",
+        beat3Title: "Next Chapter",
+        beat3Desc: "Ready to join a dedicated content platform and scale bold ideas with a bigger production engine.",
+        portraitName: "El-Moataz Bellah",
+        chip1: "Content Creator · 1 Year",
+        chip2: "Art Director · 10+ Yrs",
+        chip3: "Shooting & Editing",
+        chip4: "Alexandria, Egypt",
+        epKicker: "SELECTED WORK",
+        epTitle: "Featured <em>Episodes</em>, Reels & Thumbnails",
+        epDesc: "Filterable showcase ready to load your exact thumbnails, viral short-form links, and real performance numbers.",
+        fltAll: "All",
+        fltYt: "YouTube Episodes",
+        fltReels: "TikTok & Reels",
+        fltThumbs: "Thumbnails",
+        ep1Title: "Flagship Episode — Al-Bernameg Al-Ham",
+        ep1Meta: "End-to-end script, on-camera hosting, filming, editing, and thumbnail art direction.",
+        ep2Title: "Featured YouTube Episode #02",
+        ep2Meta: "Ready for your episode thumbnail, title, direct YouTube link, and view count.",
+        ep3Title: "Featured YouTube Episode #03",
+        ep3Meta: "Ready for your episode thumbnail, title, direct YouTube link, and view count.",
+        ep4Title: "Viral Short-Form Reel #01",
+        ep4Meta: "Top-performing TikTok / Instagram Reel built around a tight 3-second hook.",
+        ep5Title: "Viral Short-Form Reel #02",
+        ep5Meta: "Turning a sharp cultural or music insight into a shareable vertical video.",
+        ep6Title: "Al-Bernameg Al-Ham Show Packaging",
+        ep6Meta: "Complete visual identity and high-CTR thumbnail system built for instant recognition.",
+        craftKicker: "FULL-STACK CREATOR CRAFT",
+        craftTitle: "From raw idea to <em>final cut</em>",
+        craftDesc: "A rare hybrid for any content platform: on-camera storytelling backed by hands-on filming, editing, and 10+ years of Art Direction.",
+        c1Title: "Research & Scripting",
+        c1Desc: "Finding fresh cultural, cinema, and music angles—structured around sharp hooks and retention-driven pacing.",
+        c2Title: "On-Camera Presence",
+        c2Desc: "Natural, warm, witty delivery that makes complex or niche topics feel effortless and engaging.",
+        c3Title: "Shooting & Lighting",
+        c3Desc: "Practical framing, lighting setup, audio clarity, and solo/studio production workflow.",
+        c4Title: "Video Editing & Pacing",
+        c4Desc: "Hands-on Premiere Pro & After Effects editing—rhythm cuts, B-roll storytelling, motion accents, and sound design.",
+        c5Title: "Thumbnails & Art Direction",
+        c5Desc: "10+ years of Art Direction experience delivering high-CTR thumbnails, storyboards, and cohesive show visuals.",
+        c6Title: "Cross-Platform Strategy",
+        c6Desc: "Adapting one strong concept across YouTube long-form essays and vertical TikTok & Instagram Reels.",
+        ctaBadge: "OPEN FOR CONTENT CREATOR ROLES & COLLABS",
+        ctaTitle: "Let's build stories <em>worth watching</em>.",
+        ctaSub: "Excited to join an ambitious content platform and bring my ideas, on-camera presence, and visual production craft to a bigger stage.",
+        ctaWa: "WhatsApp Direct",
+        footerCopy: "© 2026 El-Moataz Bellah — Al-Bernameg Al-Ham · Content Creator Portfolio",
+        footerAltLabel: "Also view my Art Direction Portfolio: "
+      }
+    };
+
+    const htmlEl = document.documentElement;
+    const langBtn = document.getElementById("langToggle");
+    const langLbl = document.getElementById("langToggleLabel");
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.ar;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === "ar" ? "rtl" : "ltr";
+      htmlEl.setAttribute("data-lang", lang);
+      langLbl.textContent = lang === "ar" ? "EN" : "عربي";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      try { localStorage.setItem("moataz_creator_lang", lang); } catch (e) {}
+    }
+
+    langBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-lang") === "ar" ? "en" : "ar";
+      applyLang(next);
+    });
+
+    // Support ?lang=en or saved preference
+    const params = new URLSearchParams(window.location.search);
+    const saved = (() => { try { return localStorage.getItem("moataz_creator_lang"); } catch (e) { return null; } })();
+    const initialLang = params.get("lang") === "en" ? "en" : (params.get("lang") === "ar" ? "ar" : (saved || "ar"));
+    applyLang(initialLang);
+
+    // Filter tabs
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const epCards = document.querySelectorAll(".ep-card");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        epCards.forEach((card) => {
+          const cats = (card.getAttribute("data-cat") || "").split(" ");
+          if (filter === "all" || cats.includes(filter)) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
