@@ -1334,6 +1334,116 @@
       gap: 20px;
     }
 
+    .subgrid-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .subgrid-label.hidden {
+      display: none;
+    }
+
+    .subgrid-label span.mono-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brand-cyan);
+      letter-spacing: 0.8px;
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .reels-grid.hidden {
+      display: none;
+    }
+
+    .reel-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0A1020;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: block;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 26px rgba(30, 120, 255, 0.3);
+    }
+
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .reel-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .reel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.22) 0%, transparent 35%, rgba(5, 7, 13, 0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    .reel-top-pill {
+      align-self: flex-start;
+      background: rgba(5, 7, 13, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--brand-cyan);
+    }
+
+    .reel-bot {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .reel-views {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      direction: ltr;
+    }
+
+    .reel-views span {
+      color: var(--brand-coral);
+      font-size: 10px;
+    }
+
+    .reel-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
     .ep-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1685,6 +1795,7 @@
       .platforms-grid,
       .episodes-grid,
       .craft-grid { grid-template-columns: 1fr 1fr; }
+      .reels-grid { grid-template-columns: repeat(3, 1fr); }
       .crt-stage,
       .story-grid { grid-template-columns: 1fr; }
     }
@@ -1711,6 +1822,7 @@
       .episodes-grid,
       .craft-grid,
       .timeline-beats { grid-template-columns: 1fr; }
+      .reels-grid { grid-template-columns: repeat(2, 1fr); }
       .btn-nav-cta { display: none; }
       .crt-stage { padding: 16px; }
       .story-card { padding: 24px 20px; }
@@ -1798,12 +1910,12 @@
 
         <!-- Right Wing: High-View TikTok Vertical Card + Flagship Thumbnails -->
         <a class="float-card fc-tiktok" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
-          <img src="assets/ep-qarea.jpg" alt="TikTok Top Viral Reels" style="object-position: 28% center;" />
+          <img src="assets/tt-dawry.jpg" alt="دوري أغاني أم كلثوم على القهوة — 240.3K Views" />
           <div class="fc-tiktok-overlay">
-            <span class="tt-top-tag">♪ TIKTOK</span>
+            <span class="tt-top-tag">♪ TIKTOK VIRAL</span>
             <div class="tt-bot-stat">
-              <span class="tt-views-big">1.1M</span>
-              <span class="tt-views-sub">30.7K LIKES · 365D</span>
+              <span class="tt-views-big">240.3K</span>
+              <span class="tt-views-sub">TOP REEL · 1.1M TOTAL</span>
             </div>
           </div>
         </a>
@@ -2200,6 +2312,80 @@
           </a>
         </div>
 
+        <!-- Viral TikTok & Short-Form Reels Subgrid -->
+        <div class="subgrid-label" id="reelsHeader">
+          <span data-i18n="reelsHeading">أعلى فيديوهات تيكتوك مشاهدة (Short-Form Viral Hits)</span>
+          <span class="mono-badge">1.1M+ TIKTOK VIEWS · 365D</span>
+        </div>
+
+        <div class="reels-grid" id="reelsGrid">
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-dawry.jpg" alt="دوري أغاني أم كلثوم على القهوة" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ #1 VIRAL</span>
+              <div class="reel-bot">
+                <span class="reel-views">240.3K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r1Title">دوري أغاني أم كلثوم على القهوة</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-modnak-paper.jpg" alt="مضناك جفاه مرقده" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ TIKTOK</span>
+              <div class="reel-bot">
+                <span class="reel-views">134K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r2Title">مضناك جفاه مرقده</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-halim.jpg" alt="القصة الكاملة لخناقة عبد الحليم مع الجمهور" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ TIKTOK</span>
+              <div class="reel-bot">
+                <span class="reel-views">116.5K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r3Title">القصة الكاملة لخناقة عبد الحليم</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-karawan.jpg" alt="كروان مصر المثير للجدل — عبد اللطيف البنا" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ TIKTOK</span>
+              <div class="reel-bot">
+                <span class="reel-views">55.1K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r4Title">كروان مصر — عبد اللطيف البنا</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-modnak-part1.jpg" alt="شرح كلمات أغنية مضناك الجزء الأول" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ TIKTOK</span>
+              <div class="reel-bot">
+                <span class="reel-views">45.1K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r5Title">شرح كلمات أغنية مضناك (ج1)</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="reel-card" href="https://www.tiktok.com/@elmoatazhassan96" target="_blank" rel="noopener">
+            <img src="assets/tt-hazehe.jpg" alt="هذه ليلتي — ريلز" />
+            <div class="reel-overlay">
+              <span class="reel-top-pill">♪ TIKTOK</span>
+              <div class="reel-bot">
+                <span class="reel-views">21.6K <span>VIEWS</span></span>
+                <span class="reel-title" data-i18n="r6Title">فلسفة أغنية هذه ليلتي</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
         <!-- Auto-Scrolling Thumbnail & BTS Wall (Moodboard #2 Artfolio Strip) -->
         <div class="wall-wrap" aria-label="Thumbnail & Behind the Scenes Strip">
           <div class="wall-track">
@@ -2405,6 +2591,13 @@
         ep5Meta: "مقارنة فنية وشعرية شيقة مع هوية ثامبنيل مخصصة لرفع الـ CTR.",
         ep6Title: "نذير شؤم أم نهاية أسطورية | قارئة الفنجان",
         ep6Meta: "تجربة عبد الحليم حافظ الجريئة — حلقة مطوّلة (33 دقيقة) بالهوية الجديدة للبرنامج الهام.",
+        reelsHeading: "أعلى فيديوهات تيكتوك مشاهدة (Short-Form Viral Hits)",
+        r1Title: "دوري أغاني أم كلثوم على القهوة",
+        r2Title: "مضناك جفاه مرقده",
+        r3Title: "القصة الكاملة لخناقة عبد الحليم",
+        r4Title: "كروان مصر — عبد اللطيف البنا",
+        r5Title: "شرح كلمات أغنية مضناك (ج1)",
+        r6Title: "فلسفة أغنية هذه ليلتي",
         craftKicker: "CREATOR STACK · ليه أنا إضافة قوية لأي منصة؟",
         craftTitle: "من أول الفكرة.. <em>لحد آخر كادر</em>",
         craftDesc: "ميزة نادرة: صانع محتوى بيفهم القصة قدام الكاميرا، وعنده عقلية إنتاج وتصوير ومونتاج + خبرة +10 سنين كـ Art Director.",
@@ -2505,6 +2698,13 @@
         ep5Meta: "Artistic and poetic comparison structured around curiosity-driven hooks and CTR packaging.",
         ep6Title: "Omen or Legendary Finale? | Qareat Al-Fingan",
         ep6Meta: "Abdel Halim Hafez's boldest masterpiece—33-minute flagship episode in the new show identity.",
+        reelsHeading: "Top Viral TikTok Videos (Short-Form Hits)",
+        r1Title: "Umm Kulthum Song League at the Café",
+        r2Title: "Modnak Gafaho Marqadoho",
+        r3Title: "Abdel Halim's Famous Stage Clash",
+        r4Title: "Karawan Misr — Abdel Latif El-Banna",
+        r5Title: "Breaking Down Modnak (Part 1)",
+        r6Title: "The Philosophy of Hazehe Laylati",
         craftKicker: "FULL-STACK CREATOR CRAFT",
         craftTitle: "From raw idea to <em>final cut</em>",
         craftDesc: "A rare hybrid for any content platform: on-camera storytelling backed by hands-on filming, editing, and 10+ years of Art Direction.",
@@ -2565,6 +2765,8 @@
     // Filter tabs
     const filterBtns = document.querySelectorAll(".filter-btn");
     const epCards = document.querySelectorAll(".ep-card");
+    const reelsHeader = document.getElementById("reelsHeader");
+    const reelsGrid = document.getElementById("reelsGrid");
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
@@ -2578,6 +2780,9 @@
             card.classList.add("hidden");
           }
         });
+        const showReels = filter === "all" || filter === "reels";
+        reelsHeader.classList.toggle("hidden", !showReels);
+        reelsGrid.classList.toggle("hidden", !showReels);
       });
     });
   </script>
