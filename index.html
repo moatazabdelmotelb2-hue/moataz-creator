@@ -351,9 +351,9 @@
       box-shadow: 0 6px 26px rgba(30, 120, 255, 0.58);
     }
 
-    /* ==================== INTERACTIVE STUDIO HERO STAGE ==================== */
+    /* ==================== HERO CUTOUT + FULL-WIDTH BEHIND-SUBJECT CAROUSEL ==================== */
     .hero {
-      padding: 8px 0 56px;
+      padding: 12px 0 60px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -401,25 +401,19 @@
       to { transform: translateX(0); }
     }
 
-    @keyframes hintBeacon {
-      0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
-      50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
-    }
-
     .hero-carousel-stage {
       position: relative;
       width: 100%;
-      height: 550px;
+      height: 500px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       direction: ltr;
-      user-select: none;
     }
 
-    /* Full-width 2-row carousel running behind the studio set */
+    /* Full-width 2-row carousel running behind Moataz */
     .hero-bg-carousel {
       position: absolute;
       inset: 0;
@@ -428,22 +422,9 @@
       flex-direction: column;
       justify-content: center;
       gap: 18px;
-      padding: 18px 0 64px;
-      opacity: 0.34;
-      filter: brightness(0.65) saturate(0.75);
-      transition: opacity 0.6s ease, filter 0.6s ease;
+      padding: 24px 0 42px;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-    }
-
-    .hero-carousel-stage.rgb-on .hero-bg-carousel {
-      opacity: 0.88;
-      filter: brightness(1) saturate(1.1);
-    }
-
-    .hero-carousel-stage.any-key-on:not(.rgb-on) .hero-bg-carousel {
-      opacity: 0.56;
-      filter: brightness(0.82) saturate(0.92);
     }
 
     .hc-row {
@@ -453,130 +434,100 @@
       will-change: transform;
     }
 
-    .hc-row--top { animation: heroMarqueeLeft 44s linear infinite; }
-    .hc-row--bot { animation: heroMarqueeRight 48s linear infinite; }
-    .hero-carousel-stage:hover .hc-row { animation-play-state: paused; }
+    .hc-row--top {
+      animation: heroMarqueeLeft 42s linear infinite;
+    }
+
+    .hc-row--bot {
+      animation: heroMarqueeRight 46s linear infinite;
+    }
+
+    .hero-carousel-stage:hover .hc-row {
+      animation-play-state: paused;
+    }
 
     .hc-card {
       position: relative;
-      width: 244px;
-      height: 142px;
+      width: 246px;
+      height: 144px;
       border-radius: 16px;
       overflow: hidden;
       flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: #0A1020;
+      opacity: 0.82;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
       transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
     }
 
     .hc-card:hover {
+      opacity: 1;
       transform: scale(1.03);
       border-color: rgba(56, 189, 248, 0.55);
     }
 
-    .hc-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hc-card--tt { width: 130px; border-color: rgba(56, 189, 248, 0.3); }
+    .hc-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hc-card--tt {
+      width: 132px;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
 
     .hc-badge {
       position: absolute;
-      bottom: 8px; left: 8px; right: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 4px 8px; border-radius: 9px;
-      background: rgba(5, 7, 13, 0.82); backdrop-filter: blur(8px);
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(5, 7, 13, 0.82);
+      backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #FFFFFF;
     }
+
     .hc-badge .v-hot { color: var(--brand-coral); }
     .hc-badge .v-cyan { color: var(--brand-cyan); }
 
-    /* Center studio stage container (fixed coordinate stage for all 4 interactive props + Moataz) */
-    .studio-set {
-      position: relative;
-      width: 980px;
-      max-width: 100%;
-      height: 550px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    /* Dark studio backdrop vignette behind Moataz */
+    /* Center dark-blue spotlight aura separating Moataz cleanly from the moving carousel behind him */
     .hero-center-vignette {
       position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -48%);
-      width: 580px; height: 540px;
-      z-index: 1;
-      background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(5, 7, 13, 0.94) 0%, rgba(5, 7, 13, 0.7) 48%, transparent 82%);
-      pointer-events: none;
-    }
-
-    /* Volumetric light cones triggered when each light turns ON */
-    .light-cone {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      mix-blend-mode: screen;
-    }
-
-    .cone-ring {
-      top: 40px; left: 120px;
-      width: 460px; height: 420px;
-      z-index: 6;
-      background: radial-gradient(ellipse 68% 58% at 24% 34%, rgba(255, 250, 240, 0.34) 0%, rgba(224, 242, 254, 0.14) 44%, transparent 74%);
-      filter: blur(18px);
-    }
-    .hero-carousel-stage.ring-on .cone-ring { opacity: 1; }
-
-    .cone-panel {
-      top: 30px; right: 110px;
-      width: 470px; height: 430px;
-      z-index: 6;
-      background: radial-gradient(ellipse 68% 58% at 76% 32%, rgba(240, 249, 255, 0.38) 0%, rgba(147, 197, 253, 0.16) 44%, transparent 74%);
-      filter: blur(18px);
-    }
-    .hero-carousel-stage.panel-on .cone-panel { opacity: 1; }
-
-    .cone-rgb {
-      top: 36px; left: 50%;
-      transform: translateX(-50%);
-      width: 620px; height: 470px;
-      z-index: 2;
-      background:
-        radial-gradient(circle at 38% 44%, rgba(56, 189, 248, 0.52) 0%, transparent 48%),
-        radial-gradient(circle at 52% 40%, rgba(255, 84, 99, 0.48) 0%, transparent 48%),
-        radial-gradient(circle at 66% 48%, rgba(168, 85, 247, 0.5) 0%, transparent 50%);
-      filter: blur(42px);
-    }
-    .hero-carousel-stage.rgb-on .cone-rgb { opacity: 1; }
-
-    .cone-phone {
-      bottom: 85px; left: 50%;
-      transform: translateX(-50%);
-      width: 300px; height: 260px;
-      z-index: 6;
-      background: radial-gradient(circle at 50% 72%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 120, 255, 0.1) 46%, transparent 72%);
-      filter: blur(16px);
-    }
-    .hero-carousel-stage.phone-on .cone-phone { opacity: 1; }
-
-    /* Centerpiece Foreground Cutout Portrait of Moataz (dynamically lit!) */
-    .hero-cutout-wrap {
-      position: absolute;
-      bottom: 12px;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -48%);
+      width: 560px;
+      height: 540px;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 56% 62% at 50% 50%, rgba(5, 7, 13, 0.94) 0%, rgba(5, 7, 13, 0.72) 48%, transparent 82%),
+        radial-gradient(circle at 50% 44%, rgba(30, 120, 255, 0.34) 0%, rgba(255, 84, 99, 0.18) 38%, transparent 66%);
+      pointer-events: none;
+    }
+
+    .hero-cutout-wrap {
+      position: relative;
       z-index: 4;
-      width: 390px;
-      height: 475px;
+      width: 410px;
+      height: 495px;
       pointer-events: none;
       -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, black 11%, black 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 70%, transparent 100%),
         radial-gradient(ellipse 52% 62% at 50% 48%, black 50%, transparent 94%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(to bottom, transparent 0%, black 11%, black 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 70%, transparent 100%),
         radial-gradient(ellipse 52% 62% at 50% 48%, black 50%, transparent 94%);
       mask-composite: intersect;
     }
@@ -586,250 +537,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center top;
-      filter: brightness(0.46) contrast(1.12) saturate(0.72);
-      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Dynamic brightness progression as the user turns lights on */
-    .hero-carousel-stage[data-lights="1"] .hero-cutout-wrap img { filter: brightness(0.68) contrast(1.08) saturate(0.88); }
-    .hero-carousel-stage[data-lights="2"] .hero-cutout-wrap img { filter: brightness(0.88) contrast(1.06) saturate(1.0); }
-    .hero-carousel-stage[data-lights="3"] .hero-cutout-wrap img { filter: brightness(1.02) contrast(1.05) saturate(1.06); }
-    .hero-carousel-stage[data-lights="4"] .hero-cutout-wrap img { filter: brightness(1.12) contrast(1.05) saturate(1.12); }
-
-    /* ==================== 4 INTERACTIVE STUDIO GEAR BUTTONS ==================== */
-    .gear-prop {
-      position: absolute;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      pointer-events: auto;
-      outline: none;
-      transition: transform 0.28s ease, filter 0.35s ease;
-    }
-
-    .gear-prop:hover {
-      transform: translateY(-3px) scale(1.02);
-    }
-
-    .gear-prop svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    /* Subtle clickable beacon dot when OFF */
-    .gear-beacon {
-      position: absolute;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--brand-cyan);
-      border: 2px solid #FFFFFF;
-      animation: hintBeacon 2.2s infinite;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .gear-prop.is-on .gear-beacon {
-      opacity: 0;
-      transform: scale(0.4);
-      animation: none;
-    }
-
-    .gear-tag {
-      position: absolute;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(5, 7, 13, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.7px;
-      color: var(--text-soft);
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0.85;
-      transition: all 0.25s ease;
-    }
-
-    .gear-prop.is-on .gear-tag {
-      border-color: rgba(56, 189, 248, 0.6);
-      color: #FFFFFF;
-      box-shadow: 0 0 18px rgba(30, 120, 255, 0.45);
-    }
-
-    /* 1. LEFT: Ring Light on Stand (NO phone inside) */
-    .gear-ring {
-      left: 72px;
-      bottom: 0;
-      width: 196px;
-      height: 460px;
-      z-index: 5;
-    }
-    .gear-ring .gear-beacon { top: 82px; left: 92px; }
-    .gear-ring .gear-tag { top: -12px; left: 50%; transform: translateX(-50%); }
-
-    .ring-tube-on {
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    .gear-ring.is-on .ring-tube-on { opacity: 1; }
-    .gear-ring.is-on { filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.65)); }
-
-    /* 2. RIGHT: Rectangular Softbox LED Panel ("البلاطة") on Stand */
-    .gear-panel {
-      right: 68px;
-      bottom: 0;
-      width: 210px;
-      height: 465px;
-      z-index: 5;
-    }
-    .gear-panel .gear-beacon { top: 102px; left: 96px; }
-    .gear-panel .gear-tag { top: -12px; left: 50%; transform: translateX(-50%); }
-
-    .panel-face-on {
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    .gear-panel.is-on .panel-face-on { opacity: 1; }
-    .gear-panel.is-on { filter: drop-shadow(0 0 32px rgba(219, 234, 254, 0.72)); }
-
-    /* 3. BEHIND MOATAZ: Compact RGB LED Matrix on Tripod (peeking behind his right shoulder) */
-    .gear-rgb {
-      left: 50%;
-      transform: translateX(92px);
-      bottom: 24px;
-      width: 158px;
-      height: 360px;
-      z-index: 3;
-    }
-    .gear-rgb:hover {
-      transform: translateX(92px) translateY(-3px) scale(1.03);
-    }
-    .gear-rgb .gear-beacon { top: 56px; left: 74px; background: var(--brand-coral); }
-    .gear-rgb .gear-tag { top: -18px; left: 50%; transform: translateX(-50%); }
-
-    .rgb-face-on {
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    .gear-rgb.is-on .rgb-face-on { opacity: 1; }
-    .gear-rgb.is-on { filter: drop-shadow(0 0 30px rgba(255, 84, 99, 0.68)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.62)); }
-
-    /* 4. IN FRONT OF MOATAZ: Bluecama Tripod + Mounted Smartphone Showing Moataz's Screen */
-    .gear-tripod {
-      left: 50%;
-      transform: translateX(-185px);
-      bottom: -8px;
-      width: 220px;
-      height: 315px;
-      z-index: 7;
-    }
-    .gear-tripod:hover {
-      transform: translateX(-185px) translateY(-3px) scale(1.02);
-    }
-    .gear-tripod .gear-beacon { top: 44px; left: 102px; background: var(--brand-coral); }
-    .gear-tripod .gear-tag { top: -16px; left: 50%; transform: translateX(-50%); }
-
-    .phone-screen-lit {
-      opacity: 0.22;
-      filter: brightness(0.4) saturate(0.5);
-      transition: opacity 0.45s ease, filter 0.45s ease;
-    }
-    .phone-rec-hud {
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    .gear-tripod.is-on .phone-screen-lit {
-      opacity: 1;
-      filter: brightness(1.08) saturate(1.08);
-    }
-    .gear-tripod.is-on .phone-rec-hud {
-      opacity: 1;
-    }
-    .gear-tripod.is-on {
-      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.48));
-    }
-
-    /* Interactive Studio Lighting Control Bar under the Hero Stage */
-    .studio-dock {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(10, 15, 28, 0.84);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      margin: 0 auto 20px;
-    }
-
-    .studio-hint {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      padding: 0 8px;
-    }
-
-    .light-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-soft);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .light-pill:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
-    }
-
-    .light-pill .lp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #475569;
-      transition: all 0.22s ease;
-    }
-
-    .light-pill.is-on {
-      background: rgba(30, 120, 255, 0.18);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #FFFFFF;
-      box-shadow: 0 0 18px rgba(30, 120, 255, 0.3);
-    }
-
-    .light-pill.is-on .lp-dot {
-      background: #4ADE80;
-      box-shadow: 0 0 10px #4ADE80;
-    }
-
-    .light-pill--all {
-      background: rgba(255, 84, 99, 0.14);
-      border-color: rgba(255, 84, 99, 0.38);
-      color: #FFFFFF;
-    }
-
-    .light-pill--all:hover {
-      background: rgba(255, 84, 99, 0.28);
+      filter: contrast(1.05) saturate(1.07);
     }
 
     .hero-copy-block {
       position: relative;
       z-index: 6;
-      padding-top: 2px;
+      padding-top: 4px;
     }
 
     .hero-title {
@@ -2068,20 +1782,14 @@
       .reels-grid { grid-template-columns: repeat(3, 1fr); }
       .crt-stage,
       .story-grid { grid-template-columns: 1fr; }
-      .studio-set { transform: scale(0.82); transform-origin: bottom center; }
     }
 
     @media (max-width: 720px) {
-      .hero-carousel-stage { height: 420px; }
-      .studio-set { transform: scale(0.62); transform-origin: bottom center; }
+      .hero-carousel-stage { height: 400px; }
+      .hero-cutout-wrap { width: 310px; height: 390px; }
+      .hero-center-vignette { width: 380px; height: 420px; }
       .hc-card { width: 190px; height: 112px; }
       .hc-card--tt { width: 102px; }
-    }
-
-    @media (max-width: 520px) {
-      .hero-carousel-stage { height: 340px; }
-      .studio-set { transform: scale(0.46); transform-origin: bottom center; }
-      .studio-dock { border-radius: 20px; padding: 10px; }
     }
 
     @media (max-width: 640px) {
@@ -2177,212 +1885,15 @@
         </div>
       </div>
 
-      <!-- Interactive Studio Stage: Moataz + 4 Clickable Gear Props (All OFF by default!) -->
-      <div class="studio-set">
-        <div class="hero-center-vignette" aria-hidden="true"></div>
+      <div class="hero-center-vignette" aria-hidden="true"></div>
 
-        <!-- Volumetric Light Cones -->
-        <div class="light-cone cone-rgb" aria-hidden="true"></div>
-        <div class="light-cone cone-ring" aria-hidden="true"></div>
-        <div class="light-cone cone-panel" aria-hidden="true"></div>
-        <div class="light-cone cone-phone" aria-hidden="true"></div>
-
-        <!-- 3. BEHIND MOATAZ: Compact RGB LED Panel on Tripod -->
-        <button class="gear-prop gear-rgb" id="gearRgb" type="button" data-light="rgb" aria-pressed="false" title="Toggle RGB Backlight">
-          <span class="gear-tag">RGB BACK</span>
-          <span class="gear-beacon"></span>
-          <svg viewBox="0 0 180 390" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="rgbGrad" x1="16" y1="22" x2="164" y2="112" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38BDF8"/>
-                <stop offset="52%" stop-color="#FF5463"/>
-                <stop offset="100%" stop-color="#A855F7"/>
-              </linearGradient>
-              <pattern id="rgbDots" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="6" cy="6" r="2.7" fill="#FFFFFF" fill-opacity="0.72"/>
-              </pattern>
-              <pattern id="rgbDotsOff" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="6" cy="6" r="2.4" fill="#334155" fill-opacity="0.55"/>
-              </pattern>
-            </defs>
-            <!-- Tripod Stand & Legs -->
-            <rect x="86" y="142" width="8" height="168" rx="3" fill="#1E2534" stroke="#334155" stroke-width="1"/>
-            <rect x="82" y="196" width="16" height="12" rx="3" fill="#0F172A" stroke="#475569" stroke-width="1"/>
-            <path d="M90 302 L34 385" stroke="#1E2534" stroke-width="6" stroke-linecap="round"/>
-            <path d="M90 302 L146 385" stroke="#1E2534" stroke-width="6" stroke-linecap="round"/>
-            <path d="M90 302 L90 388" stroke="#151B28" stroke-width="5" stroke-linecap="round"/>
-            <!-- Cold-shoe swivel mount -->
-            <rect x="76" y="116" width="28" height="24" rx="4" fill="#141A26" stroke="#475569" stroke-width="1.2"/>
-            <circle cx="106" cy="128" r="5" fill="#334155"/>
-            <!-- Compact RGB Panel Body -->
-            <rect x="12" y="18" width="156" height="98" rx="14" fill="#0F1420" stroke="#475569" stroke-width="2.5"/>
-            <!-- Unlit Matrix -->
-            <rect x="18" y="24" width="144" height="86" rx="10" fill="#171E2E"/>
-            <rect x="18" y="24" width="144" height="86" rx="10" fill="url(#rgbDotsOff)"/>
-            <!-- Lit RGB Matrix -->
-            <g class="rgb-face-on">
-              <rect x="18" y="24" width="144" height="86" rx="10" fill="url(#rgbGrad)"/>
-              <rect x="18" y="24" width="144" height="86" rx="10" fill="url(#rgbDots)"/>
-              <rect x="18" y="24" width="144" height="86" rx="10" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
-            </g>
-          </svg>
-        </button>
-
-        <!-- Centerpiece Foreground Cutout Portrait of Moataz -->
-        <div class="hero-cutout-wrap">
-          <img src="assets/moataz-hero-cutout.jpg" alt="المعتز بالله — El-Moataz Bellah" />
-        </div>
-
-        <!-- 1. LEFT: Ring Light on Stand (NO phone inside!) -->
-        <button class="gear-prop gear-ring" id="gearRing" type="button" data-light="ring" aria-pressed="false" title="Toggle Ring Light">
-          <span class="gear-tag">RING LIGHT</span>
-          <span class="gear-beacon"></span>
-          <svg viewBox="0 0 210 490" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="ringGlowGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="62%" stop-color="#FFFFFF" stop-opacity="0"/>
-                <stop offset="80%" stop-color="#FFFDF7" stop-opacity="0.98"/>
-                <stop offset="94%" stop-color="#E0F2FE" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <!-- Telescopic Stand Pole & Locks -->
-            <rect x="100" y="196" width="10" height="205" rx="3" fill="#161C29" stroke="#334155" stroke-width="1"/>
-            <rect x="95" y="242" width="20" height="14" rx="3" fill="#0D121D" stroke="#475569" stroke-width="1.2"/>
-            <rect x="95" y="294" width="20" height="14" rx="3" fill="#0D121D" stroke="#475569" stroke-width="1.2"/>
-            <rect x="95" y="346" width="20" height="14" rx="3" fill="#0D121D" stroke="#475569" stroke-width="1.2"/>
-            <!-- Tripod Base Legs -->
-            <path d="M105 392 L24 482" stroke="#161C29" stroke-width="8" stroke-linecap="round"/>
-            <path d="M105 392 L186 482" stroke="#161C29" stroke-width="8" stroke-linecap="round"/>
-            <path d="M105 392 L105 486" stroke="#111622" stroke-width="7" stroke-linecap="round"/>
-            <path d="M68 432 L105 412 L142 432" stroke="#263147" stroke-width="3" fill="none"/>
-            <!-- Ball Head Mount -->
-            <rect x="94" y="176" width="22" height="24" rx="5" fill="#182030" stroke="#475569" stroke-width="1.2"/>
-            <!-- Empty Center Clamp Rod (NO phone inside, per request) -->
-            <rect x="103" y="114" width="4" height="54" rx="2" fill="#253047"/>
-            <!-- Outer Ring Housing -->
-            <circle cx="105" cy="104" r="76" stroke="#1D2638" stroke-width="24" fill="none"/>
-            <!-- Unlit Frosted Diffuser Ring -->
-            <circle cx="105" cy="104" r="76" stroke="#303B52" stroke-width="17" fill="none"/>
-            <circle cx="105" cy="104" r="85" stroke="#475569" stroke-width="1.5" fill="none"/>
-            <circle cx="105" cy="104" r="67" stroke="#475569" stroke-width="1.2" fill="none"/>
-            <!-- Lit Blazing Ring Light -->
-            <g class="ring-tube-on">
-              <circle cx="105" cy="104" r="76" stroke="#FFFDF8" stroke-width="18" fill="none"/>
-              <circle cx="105" cy="104" r="76" stroke="#FFFFFF" stroke-width="11" fill="none"/>
-              <circle cx="105" cy="104" r="76" stroke="#BAE6FD" stroke-width="24" stroke-opacity="0.35" fill="none"/>
-            </g>
-          </svg>
-        </button>
-
-        <!-- 2. RIGHT: Rectangular Softbox LED Panel ("البلاطة") Angled on Stand -->
-        <button class="gear-prop gear-panel" id="gearPanel" type="button" data-light="panel" aria-pressed="false" title="Toggle LED Panel Light">
-          <span class="gear-tag">LED PANEL</span>
-          <span class="gear-beacon"></span>
-          <svg viewBox="0 0 220 495" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="panelLitGrad" x1="40" y1="30" x2="176" y2="215" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="65%" stop-color="#F0F9FF"/>
-                <stop offset="100%" stop-color="#DBEAFE"/>
-              </linearGradient>
-              <linearGradient id="panelOffGrad" x1="40" y1="30" x2="176" y2="215" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#283347"/>
-                <stop offset="100%" stop-color="#192130"/>
-              </linearGradient>
-            </defs>
-            <!-- Telescopic Stand -->
-            <rect x="114" y="210" width="10" height="196" rx="3" fill="#161C29" stroke="#334155" stroke-width="1"/>
-            <rect x="109" y="268" width="20" height="14" rx="3" fill="#0D121D" stroke="#475569" stroke-width="1.2"/>
-            <rect x="109" y="330" width="20" height="14" rx="3" fill="#0D121D" stroke="#475569" stroke-width="1.2"/>
-            <!-- Tripod Legs -->
-            <path d="M119 398 L40 486" stroke="#161C29" stroke-width="8" stroke-linecap="round"/>
-            <path d="M119 398 L198 486" stroke="#161C29" stroke-width="8" stroke-linecap="round"/>
-            <path d="M119 398 L119 490" stroke="#111622" stroke-width="7" stroke-linecap="round"/>
-            <!-- Tilted Joint -->
-            <path d="M110 212 L128 212 L124 190 L106 192 Z" fill="#1E2738" stroke="#475569" stroke-width="1.2"/>
-            <!-- Angled Rectangular LED Panel Housing (tilted toward Moataz on the left) -->
-            <g transform="rotate(-14 114 118)">
-              <!-- Thin side bezel depth -->
-              <rect x="44" y="28" width="132" height="172" rx="16" fill="#0B0F1A" stroke="#475569" stroke-width="2.5"/>
-              <!-- Unlit Soft Panel Diffuser -->
-              <rect x="52" y="36" width="116" height="156" rx="11" fill="url(#panelOffGrad)" stroke="#334155" stroke-width="1.2"/>
-              <!-- Lit Blazing Soft Panel Diffuser -->
-              <g class="panel-face-on">
-                <rect x="52" y="36" width="116" height="156" rx="11" fill="url(#panelLitGrad)"/>
-                <rect x="48" y="32" width="124" height="164" rx="13" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5"/>
-              </g>
-            </g>
-          </svg>
-        </button>
-
-        <!-- 4. FOREGROUND IN FRONT OF MOATAZ: Bluecama Tripod + Mounted Smartphone Showing Moataz's Screen -->
-        <button class="gear-prop gear-tripod" id="gearPhone" type="button" data-light="phone" aria-pressed="false" title="Toggle Camera Phone Screen">
-          <span class="gear-tag">PHONE · REC</span>
-          <span class="gear-beacon"></span>
-          <svg viewBox="0 0 240 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="phoneScreenClip">
-                <rect x="85" y="14" width="70" height="114" rx="9"/>
-              </clipPath>
-            </defs>
-            <!-- Bluecama Tripod Center Column + Crank Handle -->
-            <rect x="115" y="146" width="10" height="70" rx="2" fill="#182030" stroke="#475569" stroke-width="1"/>
-            <path d="M115 190 L94 190 L90 202" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <!-- Pan-Tilt Head + Handle -->
-            <rect x="103" y="130" width="34" height="18" rx="4" fill="#141B29" stroke="#475569" stroke-width="1.2"/>
-            <path d="M104 139 L68 128" stroke="#2B364E" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="66" cy="127" r="5" fill="#475569"/>
-            <!-- 3 Robust Bluecama Legs + Center Spreader -->
-            <rect x="106" y="206" width="28" height="16" rx="5" fill="#141B29" stroke="#475569" stroke-width="1.2"/>
-            <path d="M110 218 L24 336" stroke="#182030" stroke-width="10" stroke-linecap="round"/>
-            <path d="M130 218 L216 336" stroke="#182030" stroke-width="10" stroke-linecap="round"/>
-            <path d="M120 220 L132 338" stroke="#111723" stroke-width="9" stroke-linecap="round"/>
-            <!-- Center Spreader Bars -->
-            <path d="M68 278 L124 268 L174 278" stroke="#334155" stroke-width="3.5" fill="none"/>
-            <!-- Leg Clamps -->
-            <rect x="44" y="294" width="14" height="10" rx="2" transform="rotate(-53 44 294)" fill="#334155"/>
-            <rect x="182" y="294" width="14" height="10" rx="2" transform="rotate(53 182 294)" fill="#334155"/>
-
-            <!-- Phone Clamp Arms -->
-            <rect x="76" y="64" width="88" height="16" rx="4" fill="#1E2738" stroke="#475569" stroke-width="1.2"/>
-
-            <!-- Mounted Smartphone Frame (Facing Viewer so We See His Face on Screen!) -->
-            <rect x="81" y="9" width="78" height="124" rx="13" fill="#0B101B" stroke="#64748B" stroke-width="2.5"/>
-            <!-- Phone Screen Background -->
-            <rect x="85" y="14" width="70" height="114" rx="9" fill="#05070D"/>
-            <!-- Live Portrait of Moataz Inside the Phone Screen -->
-            <g class="phone-screen-lit" clip-path="url(#phoneScreenClip)">
-              <image href="assets/moataz-portrait.jpg" x="80" y="14" width="80" height="114" preserveAspectRatio="xMidYMin slice"/>
-              <!-- Subtle Camera App Bottom Bar -->
-              <rect x="85" y="106" width="70" height="22" fill="#05070D" fill-opacity="0.72"/>
-              <circle cx="120" cy="117" r="6.5" fill="#FF5463" stroke="#FFFFFF" stroke-width="1.6"/>
-            </g>
-            <!-- Recording HUD When Lit -->
-            <g class="phone-rec-hud">
-              <rect x="91" y="19" width="38" height="12" rx="6" fill="#05070D" fill-opacity="0.78"/>
-              <circle cx="98" cy="25" r="2.6" fill="#FF5463"/>
-              <text x="103" y="28" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700">REC</text>
-              <rect x="85" y="14" width="70" height="114" rx="9" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
-            </g>
-            <!-- Camera Dynamic Island Notch -->
-            <rect x="110" y="17" width="20" height="4" rx="2" fill="#020409"/>
-          </svg>
-        </button>
+      <!-- Centerpiece Foreground Cutout Portrait -->
+      <div class="hero-cutout-wrap">
+        <img src="assets/moataz-hero-cutout.jpg" alt="المعتز بالله — El-Moataz Bellah" />
       </div>
     </div>
 
     <div class="container">
-      <!-- Interactive Studio Lighting Controls Dock -->
-      <div class="studio-dock" role="group" aria-label="Studio Lighting Controls">
-        <span class="studio-hint" data-i18n="studioHint">💡 اضغط على أي إضاءة في الاستوديو لتشغيلها:</span>
-        <button class="light-pill" type="button" data-light-pill="ring"><span class="lp-dot"></span><span data-i18n="lpRing">رينج لايت</span></button>
-        <button class="light-pill" type="button" data-light-pill="panel"><span class="lp-dot"></span><span data-i18n="lpPanel">البلاطة LED</span></button>
-        <button class="light-pill" type="button" data-light-pill="rgb"><span class="lp-dot"></span><span data-i18n="lpRgb">إضاءة RGB</span></button>
-        <button class="light-pill" type="button" data-light-pill="phone"><span class="lp-dot"></span><span data-i18n="lpPhone">شاشة الموبايل</span></button>
-        <button class="light-pill light-pill--all" id="toggleAllLights" type="button" data-i18n="lpAllOn">تشغيل الكل ⚡</button>
-      </div>
-
       <div class="hero-copy-block">
         <p class="hero-sub" data-i18n="heroSub">
           صانع محتوى، راوي قصص، و Art Director بخبرة +10 سنين. خلال سنة واحدة بس حققت +1.44M مشاهدة عضوية عبر يوتيوب، تيكتوك، وإنستجرام — من أول الفكرة والسكريبت لحد التصوير، المونتاج، والثامبنيل.
@@ -2963,13 +2474,6 @@
         heroSub: "صانع محتوى، راوي قصص، و Art Director بخبرة +10 سنين. خلال سنة واحدة بس حققت +1.44M مشاهدة عضوية عبر يوتيوب، تيكتوك، وإنستجرام — من أول الفكرة والسكريبت لحد التصوير، المونتاج، والثامبنيل.",
         heroCta1: "شاهد أبرز الحلقات والأعمال",
         heroCta2: "اقرأ رحلتي في أول سنة",
-        studioHint: "💡 اضغط على أي إضاءة في الاستوديو لتشغيلها:",
-        lpRing: "رينج لايت",
-        lpPanel: "البلاطة LED",
-        lpRgb: "إضاءة RGB",
-        lpPhone: "شاشة الموبايل",
-        lpAllOn: "تشغيل الكل ⚡",
-        lpAllOff: "إطفاء الكل",
         statsKicker: "NUMBERS & REACH · الأرقام والوصول",
         statsTitle: "أرقام حقيقية في <em>أول سنة</em> على المنصات",
         statsDesc: "نمو عضوي 100% عبر يوتيوب، تيكتوك، وإنستجرام — مبني على السرد القصصي، الإيقاع السريع، والهوك البصري.",
@@ -3077,13 +2581,6 @@
         heroSub: "Content Creator, Visual Storyteller, and 10+ year Art Director. In my first year creating across YouTube, TikTok, and Instagram, I've driven 1.44M+ organic views—handling research, scripting, filming, editing, and high-CTR packaging end to end.",
         heroCta1: "Watch Selected Episodes",
         heroCta2: "Read My 1-Year Journey",
-        studioHint: "💡 Click any studio light to turn it on:",
-        lpRing: "Ring Light",
-        lpPanel: "LED Panel",
-        lpRgb: "RGB Backlight",
-        lpPhone: "Phone REC",
-        lpAllOn: "Lights On ⚡",
-        lpAllOff: "Lights Off",
         statsKicker: "NUMBERS & REACH",
         statsTitle: "Real organic growth in <em>Year One</em>",
         statsDesc: "100% organic traction across YouTube, TikTok, and Instagram—driven by narrative hooks, tight pacing, and strong visual packaging.",
@@ -3211,58 +2708,6 @@
     const saved = (() => { try { return localStorage.getItem("moataz_creator_lang"); } catch (e) { return null; } })();
     const initialLang = params.get("lang") === "en" ? "en" : (params.get("lang") === "ar" ? "ar" : (saved || "ar"));
     applyLang(initialLang);
-
-    // Interactive Studio Lighting Controller (starts ALL OFF)
-    const heroStage = document.querySelector(".hero-carousel-stage");
-    const lightState = { ring: false, panel: false, rgb: false, phone: false };
-    const toggleAllBtn = document.getElementById("toggleAllLights");
-
-    function syncStudioLights() {
-      const activeCount = Object.values(lightState).filter(Boolean).length;
-      heroStage.setAttribute("data-lights", String(activeCount));
-      heroStage.classList.toggle("ring-on", lightState.ring);
-      heroStage.classList.toggle("panel-on", lightState.panel);
-      heroStage.classList.toggle("rgb-on", lightState.rgb);
-      heroStage.classList.toggle("phone-on", lightState.phone);
-      heroStage.classList.toggle("any-key-on", lightState.ring || lightState.panel || lightState.phone);
-
-      Object.keys(lightState).forEach((key) => {
-        const isOn = lightState[key];
-        document.querySelectorAll(`[data-light="${key}"], [data-light-pill="${key}"]`).forEach((el) => {
-          el.classList.toggle("is-on", isOn);
-          el.setAttribute("aria-pressed", String(isOn));
-        });
-      });
-
-      const lang = htmlEl.getAttribute("data-lang") || "ar";
-      const allOn = activeCount === 4;
-      toggleAllBtn.setAttribute("data-i18n", allOn ? "lpAllOff" : "lpAllOn");
-      toggleAllBtn.textContent = I18N[lang][allOn ? "lpAllOff" : "lpAllOn"];
-    }
-
-    document.querySelectorAll("[data-light]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-light");
-        lightState[key] = !lightState[key];
-        syncStudioLights();
-      });
-    });
-
-    document.querySelectorAll("[data-light-pill]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-light-pill");
-        lightState[key] = !lightState[key];
-        syncStudioLights();
-      });
-    });
-
-    toggleAllBtn.addEventListener("click", () => {
-      const target = Object.values(lightState).some((v) => !v);
-      Object.keys(lightState).forEach((k) => { lightState[k] = target; });
-      syncStudioLights();
-    });
-
-    syncStudioLights();
 
     // Filter tabs
     const filterBtns = document.querySelectorAll(".filter-btn");
