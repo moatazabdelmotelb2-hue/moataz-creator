@@ -1159,42 +1159,117 @@
 
     .portrait-card {
       position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      border-radius: 26px;
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(30, 120, 255, 0.24) 0%, rgba(13, 19, 34, 0.92) 48%, rgba(255, 84, 99, 0.22) 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--bg-surface);
-      min-height: 420px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 50px rgba(0, 71, 171, 0.22);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 60px rgba(0, 71, 171, 0.24);
+      display: flex;
+      flex-direction: column;
     }
 
-    .portrait-card img {
+    .portrait-inner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      flex: 1;
+      min-height: 450px;
+      background: #060B18;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .portrait-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 20%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portrait-card:hover .portrait-inner img {
+      transform: scale(1.03);
+    }
+
+    /* Subtle cinema viewfinder corner brackets */
+    .vf-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .vf-tl { top: 14px; left: 14px; border-top: 2px solid #FFFFFF; border-left: 2px solid #FFFFFF; border-top-left-radius: 4px; }
+    .vf-tr { top: 14px; right: 14px; border-top: 2px solid #FFFFFF; border-right: 2px solid #FFFFFF; border-top-right-radius: 4px; }
+
+    .portrait-bts-pill {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(5, 7, 13, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 84, 99, 0.4);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      direction: ltr;
     }
 
     .portrait-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(5, 7, 13, 0.05) 45%, rgba(5, 7, 13, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.04) 52%, rgba(5, 7, 13, 0.92) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 24px;
+      padding: 18px;
+    }
+
+    .portrait-dock {
+      background: rgba(8, 13, 25, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portrait-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
     .portrait-name {
       font-family: var(--font-ar-display);
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 800;
+      color: #FFFFFF;
     }
 
     html[data-lang="en"] .portrait-name {
       font-family: var(--font-en-display);
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 400;
+    }
+
+    .portrait-loc {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--brand-cyan);
+      letter-spacing: 0.6px;
     }
 
     .portrait-chips {
@@ -1204,13 +1279,12 @@
     }
 
     .portrait-chip {
-      font-size: 11.5px;
+      font-size: 11px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-soft);
     }
 
     /* ==================== EPISODES & THUMBNAILS GALLERY ==================== */
@@ -2060,14 +2134,26 @@
           </div>
 
           <aside class="portrait-card">
-            <img src="assets/moataz-portrait.jpg" alt="El-Moataz Bellah — Content Creator" />
-            <div class="portrait-overlay">
-              <div class="portrait-name" data-i18n="portraitName">المعتز بالله (El-Moataz)</div>
-              <div class="portrait-chips">
-                <span class="portrait-chip" data-i18n="chip1">صانع محتوى · سنة خبرة</span>
-                <span class="portrait-chip" data-i18n="chip2">Art Director · +10 سنين</span>
-                <span class="portrait-chip" data-i18n="chip3">تصوير ومونتاج</span>
-                <span class="portrait-chip" data-i18n="chip4">الإسكندرية، مصر</span>
+            <div class="portrait-inner">
+              <span class="vf-corner vf-tl" aria-hidden="true"></span>
+              <span class="vf-corner vf-tr" aria-hidden="true"></span>
+              <div class="portrait-bts-pill">
+                <span class="pulse-dot" style="width:6px;height:6px;"></span>
+                <span>BTS · ON SET</span>
+              </div>
+              <img src="assets/moataz-bts-studio.jpg" alt="المعتز بالله — Behind the Lens" />
+              <div class="portrait-overlay">
+                <div class="portrait-dock">
+                  <div class="portrait-dock-head">
+                    <div class="portrait-name" data-i18n="portraitName">المعتز بالله</div>
+                    <span class="portrait-loc" data-i18n="chip4">الإسكندرية، مصر</span>
+                  </div>
+                  <div class="portrait-chips">
+                    <span class="portrait-chip" data-i18n="chip1">صانع محتوى · سنة خبرة</span>
+                    <span class="portrait-chip" data-i18n="chip2">Art Director · +10 سنين</span>
+                    <span class="portrait-chip" data-i18n="chip3">تصوير ومونتاج</span>
+                  </div>
+                </div>
               </div>
             </div>
           </aside>
@@ -2428,7 +2514,7 @@
         beat2Desc: "تطوير الإيقاع والمونتاج والوصول لمشاهدات وتفاعل حقيقي عبر 3 منصات.",
         beat3Title: "الخطوة الجاية",
         beat3Desc: "الانضمام لمنصة صناعة محتوى محترفة وتقديم محتوى على نطاق وإنتاج أكبر.",
-        portraitName: "المعتز بالله (El-Moataz)",
+        portraitName: "المعتز بالله",
         chip1: "صانع محتوى · سنة خبرة",
         chip2: "Art Director · +10 سنين",
         chip3: "تصوير ومونتاج",
